@@ -32,13 +32,14 @@ class OnPageUpload
     public function custom_product_columns($columns)
     {
         $columns["regular_price"] = "Regular Price";
-        $columns["sale_price"] = "Sales Price";
-        $columns["sale_price"] = "Stock";
+        $columns["sale_price"] = "Sale Price";
+        $columns["stock"] = "Stock Count";
         $columns["sold_individually"] = "Sold Individuality";
         $columns["low_stock_amount"] = "Low Stock Threshold";
         $columns["sold_individually"] = "Customer Returns";
         $columns["sold_individually"] = "Gross Profit";
         $columns["weight"] = "Weight";
+
         $columns["height"] = "Height";
         $columns["length"] = "Length";
         $columns["width"] = "Width";
@@ -52,14 +53,14 @@ class OnPageUpload
       </style>
       <?php // Add more columns as needed
 
-      return $columns;
+        return $columns;
     }
 
     public function custom_product_filter_columns($columns)
     {
         $columns["regular_price"] = "Regular Price";
-        $columns["sale_price"] = "Sales Price";
-        $columns["stock"] = "Stock";
+        $columns["sale_price"] = "Sale Price";
+        $columns["stock"] = "Stock Count";
         $columns["sold_individually"] = "Sold Individuality";
         $columns["low_stock_amount"] = "Low Stock Threshold";
         $columns["sold_individually"] = "Customer Returns";
@@ -87,7 +88,7 @@ class OnPageUpload
                 echo $sku;
                 break;
 
-            case "sales_price":
+            case "sale_price":
                 // Retrieve and display sales price
                 $salesPrice = get_post_meta($post->ID, "_sale_price", true);
                 echo $salesPrice;

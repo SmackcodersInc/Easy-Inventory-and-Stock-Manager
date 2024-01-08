@@ -36,3 +36,261 @@ jQuery(document).ready(function($) {
         }
     });
 });
+
+
+
+jQuery(document).ready(function($) {
+    // Save Sale Price changes using AJAX
+    $('.sku-edit').on('change', function() {
+     
+        var post_id = $(this).data('post-id');
+        var sku = $(this).val();
+
+        // Send data to the server using AJAX
+        $.ajax({
+            type: 'POST',
+            url: custom_admin_ajax.ajax_url,
+           
+            data: {
+                action: 'save_sale_price_changes',
+                nonce: custom_admin_ajax.nonce,
+                post_id: post_id,
+                sku: sku
+            },
+            success: function(response) {
+                 toastr.success('saved successful!', 'Success');
+            },
+            error: function(error) {
+                console.error(error.responseText);
+            }
+        });
+    });
+
+
+    $('.price-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var price = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 price: price
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.regular-price-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var regular_price = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 regular_price: regular_price
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.sale-price-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var sale_price = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 sale_price: sale_price
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.stock-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var stock = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 stock: stock
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.weight-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var weight = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 weight: weight
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.height-edit').on('change', function() {
+         var post_id = $(this).data('post-id');
+         var height = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 height: height
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.width-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var width = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 width: width
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.length-edit').on('change', function() {
+        
+         var post_id = $(this).data('post-id');
+         var length = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 length: length
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     $('.threshold-edit').on('change', function() {
+         var post_id = $(this).data('post-id');
+         var low_stock_amount = $(this).val();
+ 
+         // Send data to the server using AJAX
+         $.ajax({
+             type: 'POST',
+             url: custom_admin_ajax.ajax_url,
+            
+             data: {
+                 action: 'save_sale_price_changes',
+                 nonce: custom_admin_ajax.nonce,
+                 post_id: post_id,
+                 low_stock_amount: low_stock_amount
+             },
+             success: function(response) {
+                toastr.success('saved successful!', 'Success');
+             },
+             error: function(error) {
+                 console.error(error.responseText);
+             }
+         });
+     });
+
+     
+});
+
+

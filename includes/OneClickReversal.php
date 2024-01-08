@@ -50,7 +50,7 @@ class OneClickReversal
             $_GET["post_type"] == "product"
         ) {
             wp_enqueue_script(
-                "rollback-script",
+                "custom-admin-scripts",
                 plugins_url("../assets/roll-back.js", __FILE__),
                 ["jquery"],
                 "1.0",
@@ -61,6 +61,10 @@ class OneClickReversal
             wp_localize_script("rollback-script", "rollback_script_vars", [
                 "nonce" => wp_create_nonce("rollback_sale_price_nonce"),
                 "ajaxurl" => admin_url("admin-ajax.php"),
+            ]);
+
+            wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+                "ajax_url" => admin_url("admin-ajax.php"),
             ]);
         }
     }

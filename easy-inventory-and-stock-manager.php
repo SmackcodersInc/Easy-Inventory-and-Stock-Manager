@@ -62,8 +62,10 @@ class ESIM
 			include_once ABSPATH . "wp-admin/includes/plugin.php";
 		}
         if (is_plugin_active("woocommerce/woocommerce.php")) {
-           
-        }
+            wp_register_script('toast-alert-js', plugins_url("assets/toastr.min.js", __FILE__));
+            wp_enqueue_script('toast-alert-js');
+            wp_enqueue_style('toast-css', plugins_url("assets/toastr.min.css", __FILE__));  
+         }
     }
 }
 $mainObj = new ESIM();
