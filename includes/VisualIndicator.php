@@ -65,11 +65,11 @@ class VisualIndicator
         $stockMessage = $this->get_stock_message($stockStatus);
 
         // Display the stock indicator
-        echo '<div class="stock-indicator ' .
-            esc_attr($stockClass) .
-            '">' .
-            esc_html($stockMessage) .
-            "</div>";
+        // echo '<div class="stock-indicator ' .
+        //     esc_attr($stockClass) .
+        //     '">' .
+        //     esc_html($stockMessage) .
+        //     "</div>";
     }
     // Hook to add visual indicators based on stock status
     public function display_stock_status_indicator($product_id)

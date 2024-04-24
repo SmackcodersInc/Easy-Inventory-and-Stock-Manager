@@ -52,6 +52,8 @@ $onOnPageUpdate = new OnPageUpload();
 $log = new Log();
 $oneClickReversal = new OneClickReversal();
 $bulkEdit = new BulkEdit();
+$prodDownload = new ProdDownload();
+//$vis = new VisualIndicator();
 
 class ESIM
 {
@@ -65,6 +67,19 @@ class ESIM
             wp_register_script('toast-alert-js', plugins_url("assets/toastr.min.js", __FILE__));
             wp_enqueue_script('toast-alert-js');
             wp_enqueue_style('toast-css', plugins_url("assets/toastr.min.css", __FILE__));  
+
+            wp_enqueue_script(
+                "custom-admin-scripts",
+                plugins_url("assets/roll-back.js", __FILE__),
+                ["jquery"],
+                "1.0",
+                true
+            );
+            wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+                "ajax_url" => admin_url("admin-ajax.php"),
+            ]);
+            include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
          }
     }
 }

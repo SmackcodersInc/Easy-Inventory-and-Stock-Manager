@@ -1,0 +1,72 @@
+<?php
+/**
+ * Easy Inventory And Stock Manager plugin file.
+ *
+ * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
+ */
+
+namespace Smackcoders\EISM;
+
+if (!defined("ABSPATH")) {
+	exit();
+} // Exit if accessed directly
+
+class ProdDownload
+{
+	public function __construct()
+	{ 
+		add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);
+		add_action('manage_posts_extra_tablenav', [$this,'add_custom_download_button']);
+		add_action('wp_ajax_download_products_csv', [$this,'download_products_csv']);
+	}
+
+
+	public function enqueueRollbackScript()
+	{
+		global $pagenow;
+
+		// Pass nonce and admin-ajax URL to script
+		wp_localize_script("rollback-script", "rollback_script_vars", [
+			"nonce" => wp_create_nonce("rollback_sale_price_nonce"),
+			"ajaxurl" => admin_url("admin-ajax.php"),
+		]);
+
+		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+			"ajax_url" => admin_url("admin-ajax.php"),
+		]);
+		//   }
+	}
+
+
+	public function download_products_csv() {
+		$args = array(
+			'post_type' => 'product',
+			'posts_per_page' => -1,
+		);
+		$products = get_posts($args);
+		$csv_output = fopen('php://temp', 'w');
+		fputcsv($csv_output, array('Product ID', 'Product Name', 'SKU', 'Price', 'Stock', 'Regular Price','Sale Price','Sold Individuality','Low Stock Threshold','Customer Returns','Gross Profit','Weight','Height','Length','Width','Shipping Class','Back Orders'));
+		foreach ($products as $product) {
+			setup_postdata($product);
+			$product_data = array(
+				$product->ID,
+				get_the_title($product),
+				get_post_meta($product->ID, '_sku', true),
+				get_post_meta($product->ID, '_price', true),
+				get_post_meta($product->ID, '_stock', true),
+			);
+			fputcsv($csv_output, $product_data);
+		}
+		fseek($csv_output, 0);
+		$csv_data = stream_get_contents($csv_output);
+		fclose($csv_output);
+		wp_send_json_success($csv_data);
+	}
+
+	public function add_custom_download_button($which) {
+		echo '<div class="alignleft actions">';
+		echo '<button id="custom-download-button" class="button">Download Products as CSV</button>';
+		echo '</div>';
+
+	}      
+}

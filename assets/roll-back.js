@@ -1,4 +1,32 @@
 jQuery(document).ready(function($) {
+    $('#custom-download-button').on('click', function() {
+        $.ajax({
+            url: custom_admin_ajax.ajax_url,
+            type: 'POST',
+            data: {
+                action: 'download_products_csv',
+                nonce: custom_admin_ajax.nonce
+            },
+            success: function(response) {
+                if (response.success) {
+                var downloadLink = document.createElement('a');
+                downloadLink.href = 'data:text/csv;charset=utf-8,' + encodeURI(response.data);
+                downloadLink.download = 'stock.csv';
+                downloadLink.style.display = 'none';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();                  
+                } else {
+                    console.log('Error occurred while downloading CSV');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.log('Error occurred while downloading CSV');
+            }
+        });
+    });
+});
+
+jQuery(document).ready(function($) {
     // Add custom button to the product list view
     var rollbackButton = '<button type="button" class="button rollback-sale-prices">Rollback Sale Prices</button>';
     $('.alignleft.actions').append(rollbackButton);
