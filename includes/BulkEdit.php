@@ -78,13 +78,14 @@ class BulkEdit
 
     public function custom_product_list_sale_price_row($column, $post_id)
     {
+        error_reporting(0);
         global $pagenow;
         if (
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "sku" &&
-            $_GET["orderby"] == "sku"
+            $column == "sku" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "sku")
         ) {
             $sale_price = get_post_meta($post_id, "_sku", true);
             echo '<div class="sku-edit-container">
@@ -98,8 +99,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "price" &&
-            $_GET["orderby"] == "price"
+            $column == "price" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "price")
         ) {
             $sale_price = get_post_meta($post_id, "_price", true);
             echo '<div class="price-edit-container">
@@ -113,8 +114,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "regular_price" &&
-            $_GET["orderby"] == "Regular Price"
+            $column == "regular_price" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Regular Price")
         ) {
             $sale_price = get_post_meta($post_id, "_regular_price", true);
             echo '<div class="regular-price-edit-container">
@@ -128,8 +129,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "sale_price" &&
-            $_GET["orderby"] == "Sale Price"
+            $column == "sale_price" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Sale Price")
         ) {
             $sale_price = get_post_meta($post_id, "_sale_price", true);
             echo '<div class="sale-price-edit-container">
@@ -143,8 +144,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "stock" &&
-            $_GET["orderby"] == "Stock Count"
+            $column == "stock" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Stock Count" )
         ) {
             $sale_price = get_post_meta($post_id, "_stock", true);
             echo '<div class="stock-edit-container">
@@ -158,8 +159,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "weight" &&
-            $_GET["orderby"] == "Weight"
+            $column == "weight" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Weight")
         ) {
             $sale_price = get_post_meta($post_id, "_weight", true);
             echo '<div class="weight-edit-container">
@@ -173,8 +174,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "height" &&
-            $_GET["orderby"] == "Height"
+            $column == "height" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Height")
         ) {
             $sale_price = get_post_meta($post_id, "_height", true);
             echo '<div class="height-edit-container">
@@ -188,8 +189,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "width" &&
-            $_GET["orderby"] == "Width"
+            $column == "width" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Width" )
         ) {
             $sale_price = get_post_meta($post_id, "_width", true);
             echo '<div class="width-edit-container">
@@ -203,8 +204,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "length" &&
-            $_GET["orderby"] == "Length"
+            $column == "length" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Length")
         ) {
             $sale_price = get_post_meta($post_id, "_length", true);
             echo '<div class="length-edit-container">
@@ -218,8 +219,8 @@ class BulkEdit
             $pagenow == "edit.php" &&
             isset($_GET["post_type"]) &&
             $_GET["post_type"] == "product" &&
-            $column == "low_stock_amount" &&
-            $_GET["orderby"] == "Low Stock Threshold"
+            $column == "low_stock_amount" && (isset($_GET["orderby"]) &&
+            $_GET["orderby"] == "Low Stock Threshold")
         ) {
             $sale_price = get_post_meta($post_id, "_low_stock_amount", true);
             echo '<div class="threshold-edit-container">
@@ -235,6 +236,8 @@ class BulkEdit
     // Handle AJAX request to save Sale Price changes
     public function save_sale_price_changes_ajax()
     {
+        check_ajax_referer('custom_admin_ajax', 'nonce');
+
         if (isset($_POST["post_id"]) && isset($_POST["sku"])) {
             $post_id = intval($_POST["post_id"]);
             $sale_price = sanitize_text_field($_POST["sku"]);

@@ -1,4 +1,27 @@
 jQuery(document).ready(function($) {
+    $('#csv-upload-form').submit(function(e) {
+        
+        e.preventDefault();
+        
+        var formData = new FormData($(this)[0]);
+        alert(formData);
+        $.ajax({
+            url: custom_admin_ajax.ajax_url,
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                $('#import-status').html(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(error);
+            }
+        });
+    });
+});
+
+jQuery(document).ready(function($) {
     $('#custom-download-button').on('click', function() {
         $.ajax({
             url: custom_admin_ajax.ajax_url,
@@ -25,6 +48,38 @@ jQuery(document).ready(function($) {
         });
     });
 });
+
+
+jQuery(document).ready(function($) {
+    $('#custom-upload-button').on('click', function() {
+        
+        var file_data = $('#csv-upload').prop('files')[0];
+        var form_data = new FormData();
+        form_data.append('file', file_data);
+        $.ajax({
+            url: custom_admin_ajax.ajax_url,
+            type: 'POST',
+            data: {
+                action: 'process_csv_data',
+                nonce: custom_admin_ajax.nonce
+            },
+            success: function(response) {
+               
+                if (response.success) {
+                    alert('CSV uploaded and processed successfully.');
+                    location.reload();
+                } else {
+                    alert('Error occurred while processing CSV.');
+                }
+            },
+            error: function(xhr, status, error) {
+                
+                console.log('Error occurred while uploading CSV.');
+            }
+        });
+    });
+});
+
 
 jQuery(document).ready(function($) {
     // Add custom button to the product list view
@@ -320,5 +375,4 @@ jQuery(document).ready(function($) {
 
      
 });
-
 

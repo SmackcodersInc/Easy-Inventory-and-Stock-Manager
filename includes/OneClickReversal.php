@@ -24,7 +24,8 @@ class OneClickReversal
 
     public function rollbackSalePricesCallback()
     {
-        check_ajax_referer("rollback_sale_price_nonce", "security");
+        check_ajax_referer('custom_admin_ajax', 'nonce');
+
         $post_ids = isset($_POST["post_ids"])
             ? array_map("intval", $_POST["post_ids"])
             : [];
@@ -64,6 +65,7 @@ class OneClickReversal
             ]);
 
             wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+                "nonce" => wp_create_nonce("custom_admin_ajax"),
                 "ajax_url" => admin_url("admin-ajax.php"),
             ]);
         }

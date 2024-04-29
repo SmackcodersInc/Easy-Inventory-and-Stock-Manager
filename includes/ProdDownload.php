@@ -32,6 +32,7 @@ class ProdDownload
 		]);
 
 		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+			"nonce" => wp_create_nonce("custom_admin_ajax"),
 			"ajax_url" => admin_url("admin-ajax.php"),
 		]);
 		//   }
@@ -39,13 +40,15 @@ class ProdDownload
 
 
 	public function download_products_csv() {
-		$args = array(
+		check_ajax_referer('custom_admin_ajax', 'nonce');
+
+        $args = array(
 			'post_type' => 'product',
 			'posts_per_page' => -1,
 		);
 		$products = get_posts($args);
 		$csv_output = fopen('php://temp', 'w');
-		fputcsv($csv_output, array('Product ID', 'Product Name', 'SKU', 'Price', 'Stock', 'Regular Price','Sale Price','Sold Individuality','Low Stock Threshold','Customer Returns','Gross Profit','Weight','Height','Length','Width','Shipping Class','Back Orders'));
+		fputcsv($csv_output, array('ID', 'Product Name', 'SKU', 'Price', 'Stock', 'Regular Price','Sale Price','Sold Individuality','Low Stock Threshold','Customer Returns','Gross Profit','Weight','Height','Length','Width','Shipping Class','Back Orders'));
 		foreach ($products as $product) {
 			setup_postdata($product);
 			$product_data = array(
@@ -53,7 +56,16 @@ class ProdDownload
 				get_the_title($product),
 				get_post_meta($product->ID, '_sku', true),
 				get_post_meta($product->ID, '_price', true),
+				get_post_meta($product->ID, '_regular_price', true),
+				get_post_meta($product->ID, '_sale_price', true),
 				get_post_meta($product->ID, '_stock', true),
+				get_post_meta($product->ID, '_weight', true),
+				get_post_meta($product->ID, '_height', true),
+				get_post_meta($product->ID, '_width', true),
+				get_post_meta($product->ID, '_length', true),
+				get_post_meta($product->ID, '_low_stock_amount', true),
+				
+
 			);
 			fputcsv($csv_output, $product_data);
 		}
