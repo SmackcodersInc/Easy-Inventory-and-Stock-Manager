@@ -47,9 +47,9 @@ class BulkQuickEdit
     
                             if (productIds.length > 0) {
                                 // Open a new window for bulk quick edit
-                                var quickEditUrl = '<?php echo admin_url(
+                                var quickEditUrl = '<?php echo esc_url(admin_url(
                                     "edit.php?post_type=product&page=bulk-quick-edit&post_ids="
-                                ); ?>' + productIds.join(',');
+                                )); ?>' + productIds.join(',');
                                 window.open(quickEditUrl, '_blank');
                             } else {
                                 alert('Please select products to edit.');
@@ -81,9 +81,9 @@ class BulkQuickEdit
         <div class="wrap">
             <h2>Bulk Quick Edit</h2>
             <p>Enter the new values for stock status and stock quantity:</p>
-            <form method="post" action="<?php echo admin_url(
+            <form method="post" action="<?php echo esc_url(admin_url(
                 "admin-post.php"
-            ); ?>">
+            )); ?>">
                 <input type="hidden" name="action" value="process_bulk_quick_edit">
                 <?php wp_nonce_field(
                     "bulk-quick-edit-nonce",

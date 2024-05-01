@@ -85,19 +85,19 @@ class OnPageUpload
             case "regular_price":
                 // Retrieve and display SKU
                 $sku = get_post_meta($post->ID, "_regular_price", true);
-                echo $sku;
+                echo esc_html($sku);
                 break;
 
             case "sale_price":
                 // Retrieve and display sales price
                 $salesPrice = get_post_meta($post->ID, "_sale_price", true);
-                echo $salesPrice;
+                echo floatval($salesPrice);
                 break;
 
             case "stock":
                 // Retrieve and display sales price
                 $stock = get_post_meta($post->ID, "_stock", true);
-                echo $stock;
+                echo intval($stock);
                 break;
 
             case "sold_individually":
@@ -107,7 +107,7 @@ class OnPageUpload
                     "_sold_individually",
                     true
                 );
-                echo $soldIndividually;
+                echo esc_html($soldIndividually);
                 break;
 
             case "low_stock_amount":
@@ -117,27 +117,27 @@ class OnPageUpload
                     "_low_stock_amount",
                     true
                 );
-                echo $lowStockAmount;
+                echo intval($lowStockAmount);
                 break;
             case "weight":
                 // Retrieve and display sales price
                 $weight = get_post_meta($post->ID, "_weight", true);
-                echo $weight;
+                echo intval($weight);
                 break;
             case "height":
                 // Retrieve and display sales price
                 $height = get_post_meta($post->ID, "_height", true);
-                echo $height;
+                echo intval($height);
                 break;
             case "length":
                 // Retrieve and display sales price
                 $length = get_post_meta($post->ID, "_length", true);
-                echo $length;
+                echo intval($length);
                 break;
             case "width":
                 // Retrieve and display sales price
                 $sales_price = get_post_meta($post->ID, "_width", true);
-                echo $sales_price;
+                echo intval($sales_price);
                 break;
             case "shipping_class":
                 // Retrieve and display sales price
@@ -146,13 +146,13 @@ class OnPageUpload
                     "_shipping_class",
                     true
                 );
-                echo $shippingClass;
+                echo esc_html($shippingClass);
                 break;
 
             case "backorders":
                 // Retrieve and display sales price
                 $backOrders = get_post_meta($post->ID, "_backorders", true);
-                echo $backOrders;
+                echo intval($backOrders);
                 break;
 
             // Add more cases for additional columns

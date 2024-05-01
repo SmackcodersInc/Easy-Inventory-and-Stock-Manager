@@ -15,7 +15,6 @@ class OneClickReversal
 {
     public function __construct()
     {
-        add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);
         add_action("wp_ajax_rollback_sale_prices", [
             $this,
             "rollbackSalePricesCallback",
@@ -24,7 +23,7 @@ class OneClickReversal
 
     public function rollbackSalePricesCallback()
     {
-        check_ajax_referer('custom_admin_ajax', 'nonce');
+        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
 
         $post_ids = isset($_POST["post_ids"])
             ? array_map("intval", $_POST["post_ids"])
@@ -38,36 +37,6 @@ class OneClickReversal
             wp_send_json_success("Sale prices rolled back successfully.");
         } else {
             wp_send_json_error("No products selected.");
-        }
-    }
-
-    public function enqueueRollbackScript()
-    {
-        global $pagenow;
-
-        if (
-            $pagenow == "edit.php" &&
-            isset($_GET["post_type"]) &&
-            $_GET["post_type"] == "product"
-        ) {
-            wp_enqueue_script(
-                "custom-admin-scripts",
-                plugins_url("../assets/roll-back.js", __FILE__),
-                ["jquery"],
-                "1.0",
-                true
-            );
-
-            // Pass nonce and admin-ajax URL to script
-            wp_localize_script("rollback-script", "rollback_script_vars", [
-                "nonce" => wp_create_nonce("rollback_sale_price_nonce"),
-                "ajaxurl" => admin_url("admin-ajax.php"),
-            ]);
-
-            wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-                "nonce" => wp_create_nonce("custom_admin_ajax"),
-                "ajax_url" => admin_url("admin-ajax.php"),
-            ]);
         }
     }
 

@@ -34,7 +34,7 @@ class StockImport
 		]);
 
 		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-			"nonce" => wp_create_nonce("custom_admin_ajax"),
+			"nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
 			"ajax_url" => admin_url("admin-ajax.php"),
 		]);
 		//   }
@@ -51,7 +51,7 @@ class StockImport
 
 
 	public function process_csv_data() {
-		check_ajax_referer('custom_admin_ajax', 'nonce');
+		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
 
 		if (isset($_FILES['file'])) {
 			$csv_file = $_FILES['file']['tmp_name'];
@@ -78,7 +78,7 @@ class StockImport
 	}
 
 	public function import_products_from_csv() {
-		check_ajax_referer('custom_admin_ajax', 'nonce');
+		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
 
 		if (!empty($_FILES['csv_file']['tmp_name'])) {
 			$csv_file = $_FILES['csv_file']['tmp_name'];

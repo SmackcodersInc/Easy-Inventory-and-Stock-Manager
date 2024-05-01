@@ -21,7 +21,7 @@ class VisualIndicator
 
     public function get_product_stock_status($product_id)
     {
-        $stock_status = rand(0, 2);
+        $stock_status = wp_rand(0, 2);
 
         return $stock_status;
     }

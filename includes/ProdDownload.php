@@ -32,7 +32,7 @@ class ProdDownload
 		]);
 
 		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-			"nonce" => wp_create_nonce("custom_admin_ajax"),
+			"nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
 			"ajax_url" => admin_url("admin-ajax.php"),
 		]);
 		//   }
@@ -40,8 +40,7 @@ class ProdDownload
 
 
 	public function download_products_csv() {
-		check_ajax_referer('custom_admin_ajax', 'nonce');
-
+		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
         $args = array(
 			'post_type' => 'product',
 			'posts_per_page' => -1,
@@ -71,7 +70,7 @@ class ProdDownload
 		}
 		fseek($csv_output, 0);
 		$csv_data = stream_get_contents($csv_output);
-		fclose($csv_output);
+		fclose($csv_output);     
 		wp_send_json_success($csv_data);
 	}
 

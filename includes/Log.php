@@ -53,20 +53,20 @@ class Log
                         $log = [
                             "log_id" => $i,
                             "timestamp" => current_time("mysql"),
-                            "reserved_stock" => rand(1, 100),
-                            "lost" => rand(1, 10),
-                            "returns" => rand(1, 5),
-                            "inbound_stock" => rand(1, 20),
-                            "damages" => rand(1, 3),
+                            "reserved_stock" => wp_wp_rand(1, 100),
+                            "lost" => wp_rand(1, 10),
+                            "returns" => wp_rand(1, 5),
+                            "inbound_stock" => wp_rand(1, 20),
+                            "damages" => wp_rand(1, 3),
                         ]; ?>
                         <tr>
-                            <td><?php echo $log["log_id"]; ?></td>
-                            <td><?php echo $log["timestamp"]; ?></td>
-                            <td><?php echo $log["reserved_stock"]; ?></td>
-                            <td><?php echo $log["lost"]; ?></td>
-                            <td><?php echo $log["returns"]; ?></td>
-                            <td><?php echo $log["inbound_stock"]; ?></td>
-                            <td><?php echo $log["damages"]; ?></td>
+                            <td><?php echo intval($log["log_id"]); ?></td>
+                            <td><?php echo intval($log["timestamp"]); ?></td>
+                            <td><?php echo intval($log["reserved_stock"]); ?></td>
+                            <td><?php echo intval($log["lost"]); ?></td>
+                            <td><?php echo intval($log["returns"]); ?></td>
+                            <td><?php echo intval($log["inbound_stock"]); ?></td>
+                            <td><?php echo intval($log["damages"]); ?></td>
                         </tr>
                     <?php
                     } ?>
