@@ -62,8 +62,7 @@ class StockImport
 			foreach($csv_data as $row => $val){
 
 				$product_data = array_combine($header, $val);
-				error_log(print_r($product_data,true), 3, "/var/www/html/error.log");
-
+		
 				$product_id = $product_data['ID'];
 				$product = wc_get_product($product_id);
 
