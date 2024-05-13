@@ -41,11 +41,11 @@ class BulkEdit
 	}
 
 	public function add_product_list_view_nonce( $url ) {
-		if ( isset( $_GET['post_type'] ) && $_GET['post_type'] === 'product' ) {
+	//	if ( isset( $_GET['post_type'] ) && $_GET['post_type'] === 'product' ) {
 
 			$nonce = wp_create_nonce( 'product_list_view_nonce' );
 			$url = add_query_arg( 'nonce', $nonce, $url );
-		}
+	//	}
 
 		return $url;
 	}
@@ -57,7 +57,7 @@ class BulkEdit
 		// Check if the current screen is the product list screen
 		if (is_admin() && $screen->id === "edit-product") { ?>
 	    <div class="custom-product-list-title">
-		<br></br>
+		
 		<h2>Easy Inventory and Stock Manager</h2>
 	    </div>
 <?php }
@@ -90,7 +90,7 @@ class BulkEdit
 
 	public function custom_product_list_sale_price_row($column, $post_id)
 	{
-		if ( isset( $_GET["nonce"] ) && wp_verify_nonce( $_GET["nonce"], 'product_list_view_nonce' ) ) {
+		//if ( isset( $_GET["nonce"] ) && wp_verify_nonce( $_GET["nonce"], 'product_list_view_nonce' ) ) {
 
 			global $pagenow;
 			if (
@@ -244,11 +244,11 @@ class BulkEdit
 					'" />
 					</div>';
 			}
-		}
-		else
-		{
-			wp_die('Security check failed');
-		}
+		// }
+		// else
+		// {
+		// 	wp_die('Security check failed');
+		// }
 
 	}
 

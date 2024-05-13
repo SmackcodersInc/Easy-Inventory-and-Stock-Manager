@@ -47,7 +47,7 @@ class ProdDownload
 		);
 		$products = get_posts($args);
 		$csv_output = fopen('php://temp', 'w');
-		fputcsv($csv_output, array('ID', 'Product Name', 'SKU', 'Price', 'Stock', 'Regular Price','Sale Price','Sold Individuality','Low Stock Threshold','Customer Returns','Gross Profit','Weight','Height','Length','Width','Shipping Class','Back Orders'));
+		fputcsv($csv_output, array('ID', 'name', '_sku', '_price', '_stock', '_regular_price','_sale_price','_sold_individuality','_low_stock_amount','_customer_returns','_gross_profit','_weight','_height','_length','_width','_back_orders'));
 		foreach ($products as $product) {
 			setup_postdata($product);
 			$product_data = array(
@@ -55,14 +55,20 @@ class ProdDownload
 				get_the_title($product),
 				get_post_meta($product->ID, '_sku', true),
 				get_post_meta($product->ID, '_price', true),
+				get_post_meta($product->ID, '_stock', true),
 				get_post_meta($product->ID, '_regular_price', true),
 				get_post_meta($product->ID, '_sale_price', true),
-				get_post_meta($product->ID, '_stock', true),
+				get_post_meta($product->ID, '_sold_individuality', true),
+				get_post_meta($product->ID, '_low_stock_amount', true),
+				get_post_meta($product->ID, '_customer_returns', true),
+				get_post_meta($product->ID, '_gross_profit', true),
 				get_post_meta($product->ID, '_weight', true),
 				get_post_meta($product->ID, '_height', true),
-				get_post_meta($product->ID, '_width', true),
 				get_post_meta($product->ID, '_length', true),
-				get_post_meta($product->ID, '_low_stock_amount', true),
+				get_post_meta($product->ID, '_width', true),
+				get_post_meta($product->ID, '_back_orders', true)
+				
+				
 				
 
 			);
@@ -75,7 +81,7 @@ class ProdDownload
 	}
 
 	public function add_custom_download_button($which) {
-		echo '<div class="alignleft actions">';
+		echo '<div class="alignleft actions"  style=" display: flex; gap: 10px;">';
 		echo '<button id="custom-download-button" class="button">Download Products as CSV</button>';
 		echo '</div>';
 

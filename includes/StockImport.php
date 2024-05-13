@@ -43,7 +43,7 @@ class StockImport
 	public function add_custom_import_button($which) {
 
 		echo '<div class="alignleft actions">';
-		echo '<input type="file" id="csv-upload" accept=".csv">';
+		echo '<input type="file" id="file" accept=".csv">';
 		echo '<button id="custom-upload-button" class="button">Upload CSV</button>';
 		echo '</div>';
 
@@ -52,28 +52,42 @@ class StockImport
 
 	public function process_csv_data() {
 		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-
 		if (isset($_FILES['file'])) {
 			$csv_file = $_FILES['file']['tmp_name'];
 			$handle = fopen($csv_file, 'r');
-
-
 			$csv_data = array_map('str_getcsv', file($csv_file));
 			$header = array_shift($csv_data); 
 
 			// Loop through CSV data
-			foreach($csv_data as $row){
-				$product_data = array_combine($header, $row);
+			foreach($csv_data as $row => $val){
+
+				$product_data = array_combine($header, $val);
+				error_log(print_r($product_data,true), 3, "/var/www/html/error.log");
+
+				$product_id = $product_data['ID'];
+				$product = wc_get_product($product_id);
 
 				foreach($product_data as $prodKey => $proVal){
-					$prodID = $product_data['ID'];
-					update_post_meta ($prodID,$prodKey,$prodVal);
+					$existing_product = wc_get_product_id_by_sku($product_data['_sku']);
+
+					if(empty($existing_product) && $existing_product == 0){
+						$prodID = wp_insert_post( array(
+							'post_title'    => $product_data['name'],
+							'post_status'   => 'publish',
+							'post_type'     => 'product'
+						) );
+
+
+						update_post_meta ($prodID,$prodKey,$prodVal);
+
+					}
 				}
 
 			}   
-			wp_send_json_success();
+
+			wp_send_json_success('Imported Successfully');
 		} else {
-			wp_send_json_error();
+			wp_send_json_error('Error while importing');
 		}
 	}
 
