@@ -51,10 +51,12 @@ class StockImport
 
 	public function process_csv_data() {
 		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+			
 		if ($_FILES['file']['error'] === UPLOAD_ERR_OK) {
-
+			
 			$upload_overrides = array( 'test_form' => false );
-			$csv_file = wp_handle_upload($_FILES['file']['tmp_name'], $upload_overrides);
+			$csv_file = wp_handle_upload($_FILES['file'], $upload_overrides);
+			$csv_file = $csv_file['file'];
 
 			if ($csv_file && !isset($csv_file['error'])) {
 
@@ -78,7 +80,6 @@ class StockImport
 
 				foreach($product_data as $prodKey => $proVal){
 					$existing_product = wc_get_product_id_by_sku($product_data['_sku']);
-
 					if(empty($existing_product) && $existing_product == 0){
 						$prodID = wp_insert_post( array(
 							'post_title'    => $product_data['name'],
