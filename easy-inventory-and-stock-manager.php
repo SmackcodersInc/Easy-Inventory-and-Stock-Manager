@@ -66,27 +66,31 @@ class ESIM
             include_once( ABSPATH . 'wp-includes/pluggable.php' );
 		}
         if (is_plugin_active("woocommerce/woocommerce.php")) {
-            wp_register_script('toast-alert-js', plugins_url("assets/toastr.min.js", __FILE__), ["jquery"],
-            "2.1.3",
-            true);
-
-            wp_enqueue_script('toast-alert-js');
-            wp_enqueue_style('toast-css', plugins_url("assets/toastr.min.css", __FILE__),array(), "1.0");  
-
-            wp_enqueue_script(
-                "custom-admin-scripts",
-                plugins_url("assets/roll-back.js", __FILE__),
-                ["jquery"],
-                "1.0",
-                true
-            );
-            wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-                "nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
-                "ajax_url" => admin_url("admin-ajax.php"),
-            ]);
-            include_once ABSPATH . 'wp-admin/includes/plugin.php';
-
+            add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);       
          }
+    }
+
+    public function enqueueRollbackScript()
+	{
+       wp_register_script('toast-alert-js', plugins_url("assets/toastr.min.js", __FILE__), ["jquery"],
+        "2.1.3",
+        true);
+
+        wp_enqueue_script('toast-alert-js');
+        wp_enqueue_style('toast-css', plugins_url("assets/toastr.min.css", __FILE__),array(), "1.0");  
+
+        wp_enqueue_script(
+            "custom-admin-scripts",
+            plugins_url("assets/roll-back.js", __FILE__),
+            ["jquery"],
+            "1.0",
+            true
+        );
+        wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
+            "nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
+            "ajax_url" => admin_url("admin-ajax.php"),
+        ]);
+        include_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
 }
 $mainObj = new ESIM();

@@ -18,7 +18,6 @@ class StockImport
 
 		add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);
 		add_action('manage_posts_extra_tablenav', [$this,'add_custom_import_button']);
-		add_action('wp_ajax_import_products_from_csv',[$this, 'import_products_from_csv']);
 		add_action('wp_ajax_process_csv_data',[$this, 'process_csv_data']);
 
 	}
@@ -52,8 +51,19 @@ class StockImport
 
 	public function process_csv_data() {
 		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-		if (isset($_FILES['file'])) {
-			$csv_file = $_FILES['file']['tmp_name'];
+		if ($_FILES['file']['error'] === UPLOAD_ERR_OK) {
+
+			$upload_overrides = array( 'test_form' => false );
+			$csv_file = wp_handle_upload($_FILES['file']['tmp_name'], $upload_overrides);
+
+			if ($csv_file && !isset($csv_file['error'])) {
+
+				$file_url = $file['url'];
+			} else {
+
+				$error_message = $file['error'];
+			}
+
 			$handle = fopen($csv_file, 'r');
 			$csv_data = array_map('str_getcsv', file($csv_file));
 			$header = array_shift($csv_data); 
@@ -62,7 +72,7 @@ class StockImport
 			foreach($csv_data as $row => $val){
 
 				$product_data = array_combine($header, $val);
-		
+
 				$product_id = $product_data['ID'];
 				$product = wc_get_product($product_id);
 
@@ -80,6 +90,11 @@ class StockImport
 						update_post_meta ($prodID,$prodKey,$prodVal);
 
 					}
+					else
+					{
+						update_post_meta ($product_id,$prodKey,$prodVal);
+
+					}
 				}
 
 			}   
@@ -90,32 +105,6 @@ class StockImport
 		}
 	}
 
-	public function import_products_from_csv() {
-		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-
-		if (!empty($_FILES['csv_file']['tmp_name'])) {
-			$csv_file = $_FILES['csv_file']['tmp_name'];
-
-			// Parse CSV file
-			$csv_data = array_map('str_getcsv', file($csv_file));
-
-			// Loop through each row
-			foreach ($csv_data as $row) {
-				$product_id = $row[0]; // Assuming the product ID is in the first column        
-				wp_insert_post($row); 
-			}
-			$result['success'] = true;
-			$result['message'] = 'Products imported successfully.';
-			echo wp_json_encode($result);
-		} else {
-
-			$result['success'] = false;
-			$result['message'] = 'No CSV file uploaded.';
-			echo wp_json_encode($result);
-
-		}
-		wp_die();
-	}
 
 
 }
