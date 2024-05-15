@@ -46,17 +46,11 @@ class ProdDownload
 			'posts_per_page' => -1,
 		);
 		$products = get_posts($args);
-		$csv_output = fopen('php://temp', 'w');
-
-		if ($csv_output === false) {
-			echo "Failed to open temporary stream";
-			exit(1); 
-		}
-
-		fputcsv($csv_output, array('ID', 'name', '_sku', '_price', '_stock', '_regular_price','_sale_price','_sold_individuality','_low_stock_amount','_customer_returns','_gross_profit','_weight','_height','_length','_width','_back_orders'));
+		
+		$csv_output = array();
+		$csv_output[] = array('ID', 'name', '_sku', '_price', '_stock', '_regular_price','_sale_price','_sold_individuality','_low_stock_amount','_customer_returns','_gross_profit','_weight','_height','_length','_width','_back_orders');
 		foreach ($products as $product) {
-			setup_postdata($product);
-			$product_data = array(
+			$product_data[] = array(
 				$product->ID,
 				get_the_title($product),
 				get_post_meta($product->ID, '_sku', true),
@@ -78,12 +72,17 @@ class ProdDownload
 				
 
 			);
-			fputcsv($csv_output, $product_data);
+			
 		}
-		fseek($csv_output, 0);
-		$csv_data = stream_get_contents($csv_output);
-		fclose($csv_output);     
-		wp_send_json_success($csv_data);
+
+		$csv_data = array_merge($csv_output,$product_data);
+
+		$csv = '';
+		foreach ($csv_data as $row) {
+			// Escape special characters and wrap each field in double quotes
+			$csv .= '"' . implode('","', array_map('esc_html', $row)) . '"' . "\n";
+		}
+		wp_send_json_success($csv);
 	}
 
 	public function add_custom_download_button($which) {
