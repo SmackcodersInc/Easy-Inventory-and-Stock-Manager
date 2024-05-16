@@ -53,7 +53,7 @@ class Log
                         $log = [
                             "log_id" => $i,
                             "timestamp" => current_time("mysql"),
-                            "reserved_stock" => wp_wp_rand(1, 100),
+                            "reserved_stock" => wp_rand(1, 100),
                             "lost" => wp_rand(1, 10),
                             "returns" => wp_rand(1, 5),
                             "inbound_stock" => wp_rand(1, 20),
