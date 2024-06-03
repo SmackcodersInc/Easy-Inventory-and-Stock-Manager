@@ -7,33 +7,31 @@
 
 namespace Smackcoders\EISM;
 
-if (!defined("ABSPATH")) {
+if (!defined('ABSPATH')) {
 	exit();
 } // Exit if accessed directly
 
-class ProdDownload
-{
-	public function __construct()
-	{ 
-		add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);
+class ProdDownload {
+
+	public function __construct() {
+		add_action('admin_enqueue_scripts', [$this, 'enqueueRollbackScript']);
 		add_action('manage_posts_extra_tablenav', [$this,'add_custom_download_button']);
 		add_action('wp_ajax_download_products_csv', [$this,'download_products_csv']);
 	}
 
 
-	public function enqueueRollbackScript()
-	{
+	public function enqueueRollbackScript() {
 		global $pagenow;
 
 		// Pass nonce and admin-ajax URL to script
-		wp_localize_script("rollback-script", "rollback_script_vars", [
-			"nonce" => wp_create_nonce("rollback_sale_price_nonce"),
-			"ajaxurl" => admin_url("admin-ajax.php"),
+		wp_localize_script('rollback-script', 'rollback_script_vars', [
+			'nonce' => wp_create_nonce('rollback_sale_price_nonce'),
+			'ajaxurl' => admin_url('admin-ajax.php'),
 		]);
 
-		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-			"nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
-			"ajax_url" => admin_url("admin-ajax.php"),
+		wp_localize_script('custom-admin-scripts', 'custom_admin_ajax', [
+			'nonce' => wp_create_nonce('custom_admin_ajax_nonce'),
+			'ajax_url' => admin_url('admin-ajax.php'),
 		]);
 		//   }
 	}
@@ -41,7 +39,7 @@ class ProdDownload
 
 	public function download_products_csv() {
 		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-        $args = array(
+		$args = array(
 			'post_type' => 'product',
 			'posts_per_page' => -1,
 		);
@@ -75,7 +73,7 @@ class ProdDownload
 			
 		}
 
-		$csv_data = array_merge($csv_output,$product_data);
+		$csv_data = array_merge($csv_output, $product_data);
 
 		$csv = '';
 		foreach ($csv_data as $row) {

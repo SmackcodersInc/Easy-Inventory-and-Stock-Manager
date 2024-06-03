@@ -7,34 +7,32 @@
 
 namespace Smackcoders\EISM;
 
-if (!defined("ABSPATH")) {
+if (!defined('ABSPATH')) {
 	exit();
 } // Exit if accessed directly
 
-class StockImport
-{
-	public function __construct()
-	{ 
+class StockImport {
 
-		add_action("admin_enqueue_scripts", [$this, "enqueueRollbackScript"]);
+	public function __construct() {
+
+		add_action('admin_enqueue_scripts', [$this, 'enqueueRollbackScript']);
 		add_action('manage_posts_extra_tablenav', [$this,'add_custom_import_button']);
-		add_action('wp_ajax_process_csv_data',[$this, 'process_csv_data']);
+		add_action('wp_ajax_process_csv_data', [$this, 'process_csv_data']);
 
 	}
 
-	public function enqueueRollbackScript()
-	{
+	public function enqueueRollbackScript() {
 		global $pagenow;
 
 		// Pass nonce and admin-ajax URL to script
-		wp_localize_script("rollback-script", "rollback_script_vars", [
-			"nonce" => wp_create_nonce("rollback_sale_price_nonce"),
-			"ajaxurl" => admin_url("admin-ajax.php"),
+		wp_localize_script('rollback-script', 'rollback_script_vars', [
+			'nonce' => wp_create_nonce('rollback_sale_price_nonce'),
+			'ajaxurl' => admin_url('admin-ajax.php'),
 		]);
 
-		wp_localize_script("custom-admin-scripts", "custom_admin_ajax", [
-			"nonce" => wp_create_nonce("custom_admin_ajax_nonce"),
-			"ajax_url" => admin_url("admin-ajax.php"),
+		wp_localize_script('custom-admin-scripts', 'custom_admin_ajax', [
+			'nonce' => wp_create_nonce('custom_admin_ajax_nonce'),
+			'ajax_url' => admin_url('admin-ajax.php'),
 		]);
 		//   }
 	}
@@ -71,16 +69,16 @@ class StockImport
 			$header = array_shift($csv_data); 
 
 			// Loop through CSV data
-			foreach($csv_data as $row => $val){
+			foreach ($csv_data as $row => $val) {
 
 				$product_data = array_combine($header, $val);
 
 				$product_id = $product_data['ID'];
 				$product = wc_get_product($product_id);
 
-				foreach($product_data as $prodKey => $proVal){
+				foreach ($product_data as $prodKey => $proVal) {
 					$existing_product = wc_get_product_id_by_sku($product_data['_sku']);
-					if(empty($existing_product) && $existing_product == 0){
+					if (empty($existing_product) && $existing_product == 0) {
 						$prodID = wp_insert_post( array(
 							'post_title'    => $product_data['name'],
 							'post_status'   => 'publish',
@@ -88,12 +86,10 @@ class StockImport
 						) );
 
 
-						update_post_meta ($prodID,$prodKey,$prodVal);
+						update_post_meta ($prodID, $prodKey, $prodVal);
 
-					}
-					else
-					{
-						update_post_meta ($product_id,$prodKey,$prodVal);
+					} else {
+						update_post_meta ($product_id, $prodKey, $prodVal);
 
 					}
 				}
