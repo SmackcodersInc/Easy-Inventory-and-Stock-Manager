@@ -44,19 +44,5 @@ class OneClickReversal {
 			'_previous_sale_price',
 			true
 		);
-
-		if ($previous_sale_price !== '') {
-			// Update product sale price
-			update_post_meta($product_id, '_price', $previous_sale_price);
-			update_post_meta(
-				$product_id,
-				'_regular_price',
-				$previous_sale_price
-			);
-			update_post_meta($product_id, '_sale_price', '');
-
-			// Remove the previous sale price record
-			delete_post_meta($product_id, '_previous_sale_price');
-		}
 	}
 }

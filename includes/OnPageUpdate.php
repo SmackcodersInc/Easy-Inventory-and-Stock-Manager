@@ -24,8 +24,8 @@ class OnPageUpload {
 		]);
 		add_action('manage_product_posts_custom_column', [
 			$this,
-			'custom_product_filter_column_data',
-		]);
+			'custom_product_filter_column_data'], 10, 2
+		);
 	}
 
 	public function custom_product_columns($columns) {
@@ -75,7 +75,7 @@ class OnPageUpload {
 		return $columns;
 	}
 
-	function custom_product_filter_column_data($column) {
+	public function custom_product_filter_column_data($column) {
 		global $post;
 
 		switch ($column) {
@@ -86,19 +86,16 @@ class OnPageUpload {
 				break;
 
 			case 'sale_price':
-				// Retrieve and display sales price
 				$salesPrice = get_post_meta($post->ID, '_sale_price', true);
 				echo floatval($salesPrice);
 				break;
 
 			case 'stock':
-				// Retrieve and display sales price
 				$stock = get_post_meta($post->ID, '_stock', true);
 				echo intval($stock);
 				break;
 
 			case 'sold_individually':
-				// Retrieve and display sales price
 				$soldIndividually = get_post_meta(
 					$post->ID,
 					'_sold_individually',
@@ -108,7 +105,6 @@ class OnPageUpload {
 				break;
 
 			case 'low_stock_amount':
-				// Retrieve and display sales price
 				$lowStockAmount = get_post_meta(
 					$post->ID,
 					'_low_stock_amount',
@@ -117,27 +113,22 @@ class OnPageUpload {
 				echo intval($lowStockAmount);
 				break;
 			case 'weight':
-				// Retrieve and display sales price
 				$weight = get_post_meta($post->ID, '_weight', true);
 				echo intval($weight);
 				break;
 			case 'height':
-				// Retrieve and display sales price
 				$height = get_post_meta($post->ID, '_height', true);
 				echo intval($height);
 				break;
 			case 'length':
-				// Retrieve and display sales price
 				$length = get_post_meta($post->ID, '_length', true);
 				echo intval($length);
 				break;
 			case 'width':
-				// Retrieve and display sales price
 				$sales_price = get_post_meta($post->ID, '_width', true);
 				echo intval($sales_price);
 				break;
 			case 'shipping_class':
-				// Retrieve and display sales price
 				$shippingClass = get_post_meta(
 					$post->ID,
 					'_shipping_class',
@@ -147,7 +138,6 @@ class OnPageUpload {
 				break;
 
 			case 'backorders':
-				// Retrieve and display sales price
 				$backOrders = get_post_meta($post->ID, '_backorders', true);
 				echo intval($backOrders);
 				break;

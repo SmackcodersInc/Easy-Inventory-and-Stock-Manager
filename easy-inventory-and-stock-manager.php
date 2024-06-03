@@ -6,8 +6,6 @@
  * Easy Inventory And Stock Manager plugin file.
  *
  * @package   Smackcoders\EISM
- * @copyright Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
- * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License, version 3 or higher
  *
  * @wordpress-plugin
  * Plugin Name: Easy Inventory And Stock Manager
@@ -20,18 +18,10 @@
  * Domain Path: /languages
  * License:     GPL v3
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * Copyright (C) Smackcoders. - All Rights Reserved under Smackcoders Proprietary License
+ * Unauthorized copying of this file, via any medium is strictly prohibited
+ * Proprietary and confidential
+ * You can contact Smackcoders at email address info@smackcoders.com.
  */
 
 namespace Smackcoders\EISM;

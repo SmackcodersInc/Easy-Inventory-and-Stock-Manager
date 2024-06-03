@@ -53,7 +53,7 @@ class BulkEdit {
 		$screen = get_current_screen();
 
 		// Check if the current screen is the product list screen
-		if (is_admin() && $screen->id === 'edit-product') { ?>
+		if (is_admin() && 'edit-product' === $screen->id) { ?>
 		<div class="custom-product-list-title">
 		
 		<h2>Easy Inventory and Stock Manager</h2>
@@ -90,11 +90,10 @@ class BulkEdit {
 
 			global $pagenow;
 		if (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'sku' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'sku' )
+				'sku' == $column && ( isset($_GET['orderby']) && 'sku' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_sku', true);
 			echo '<div class="sku-edit-container">
@@ -105,11 +104,11 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'price' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'price' )
+				'price' == $column && ( isset($_GET['orderby']) && 'price' == sanitize_text_field($_GET['orderby']) )
+				
 			) {
 			$sale_price = get_post_meta($post_id, '_price', true);
 			echo '<div class="price-edit-container">
@@ -120,11 +119,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'regular_price' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Regular Price' )
+				'regular_price' == $column && ( isset($_GET['orderby']) && 'Regular Price' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_regular_price', true);
 			echo '<div class="regular-price-edit-container">
@@ -135,11 +133,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'sale_price' && ( isset($_GET['orderby']) &&
-				sanitize_text_field( $_GET['orderby']) == 'Sale Price' )
+				'sale_price' == $column && ( isset($_GET['orderby']) && 'Sale Price' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_sale_price', true);
 			echo '<div class="sale-price-edit-container">
@@ -150,11 +147,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'stock' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Stock Count' )
+				'stock' == $column && ( isset($_GET['orderby']) && 'Stock Count' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_stock', true);
 			echo '<div class="stock-edit-container">
@@ -165,11 +161,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type'] )== 'product' &&
-				$column == 'weight' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Weight' )
+				'weight' == $column && ( isset($_GET['orderby']) && 'Weight' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_weight', true);
 			echo '<div class="weight-edit-container">
@@ -180,11 +175,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'height' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Height' )
+				'height' == $column && ( isset($_GET['orderby']) && 'Height' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_height', true);
 			echo '<div class="height-edit-container">
@@ -195,11 +189,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'width' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Width' )
+				'width' == $column && ( isset($_GET['orderby']) && 'Width' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_width', true);
 			echo '<div class="width-edit-container">
@@ -210,11 +203,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'length' && ( isset($_GET['orderby']) &&
-				sanitize_text_field( $_GET['orderby']) == 'Length' )
+				'length' == $column && ( isset($_GET['orderby']) && 'Length' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_length', true);
 			echo '<div class="length-edit-container">
@@ -225,11 +217,10 @@ class BulkEdit {
 				'" />
 					</div>';
 		} elseif (
-				$pagenow == 'edit.php' &&
+				'edit.php' == $pagenow &&
 				isset($_GET['post_type']) &&
 				sanitize_text_field($_GET['post_type']) == 'product' &&
-				$column == 'low_stock_amount' && ( isset($_GET['orderby']) &&
-				sanitize_text_field($_GET['orderby']) == 'Low Stock Threshold' )
+				'low_stock_amount' == $column && ( isset($_GET['orderby']) && 'Low Stock Threshold' == sanitize_text_field($_GET['orderby']) )
 			) {
 			$sale_price = get_post_meta($post_id, '_low_stock_amount', true);
 			echo '<div class="threshold-edit-container">
