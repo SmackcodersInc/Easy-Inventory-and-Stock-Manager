@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name: Easy Inventory And Stock Manager
- * Version:     1.0
+ * Version:     1.0.0
  * Plugin URI:  https://www.smackcoders.com/
  * Description: Easy stock management plugin for inventory managers
  * Author:      Smackcoders
