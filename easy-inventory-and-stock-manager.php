@@ -17,12 +17,16 @@
  * Text Domain: easy-inventory-and-stock-manager
  * Domain Path: /languages
  * License:     GPL v3
+ * Requires Plugins: woocommerce
+ *
+ * WC requires at least: 4.0.0
+ * WC tested up to: 8.9.3
+ * Woo: 18734003831018:688f6b7c7f14a869ddd034018d955b73
  *
  * Copyright (C) Smackcoders. - All Rights Reserved under Smackcoders Proprietary License
  * Unauthorized copying of this file, via any medium is strictly prohibited
  * Proprietary and confidential
  * You can contact Smackcoders at email address info@smackcoders.com.
- * Woo: 18734003831018:688f6b7c7f14a869ddd034018d955b73
  */
 
 namespace Smackcoders\EISM;
