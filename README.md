@@ -1,4 +1,4 @@
-# Easy Inventory and Stock Manager
+# Inventory Manager
 
 
 

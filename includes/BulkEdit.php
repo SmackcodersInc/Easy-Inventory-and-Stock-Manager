@@ -1,6 +1,6 @@
 <?php
 /**
- * Easy Inventory And Stock Manager plugin file.
+ * Inventory Manager plugin file.
  *
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
@@ -56,7 +56,7 @@ class BulkEdit {
 		if (is_admin() && 'edit-product' === $screen->id) { ?>
 		<div class="custom-product-list-title">
 		
-		<h2>Easy Inventory and Stock Manager</h2>
+		<h2>Inventory Manager</h2>
 		</div>
 <?php }
 	}

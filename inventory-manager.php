@@ -1,20 +1,20 @@
 <?php
 
 /**
- * Easy Inventory And Stock Manager
+ * Inventory Manager
  *
- * Easy Inventory And Stock Manager plugin file.
+ * Inventory Manager plugin file.
  *
  * @package   Smackcoders\EISM
  *
  * @wordpress-plugin
- * Plugin Name: Easy Inventory And Stock Manager
+ * Plugin Name: Inventory Manager
  * Version:     1.0.0
  * Plugin URI:  https://www.smackcoders.com/
  * Description: Easy stock management plugin for inventory managers
  * Author:      Smackcoders
  * Author URI:  https://www.smackcoders.com/wordpress.html
- * Text Domain: easy-inventory-and-stock-manager
+ * Text Domain: inventory-manager
  * Domain Path: /languages
  * License:     GPL v3
  * Requires Plugins: woocommerce
