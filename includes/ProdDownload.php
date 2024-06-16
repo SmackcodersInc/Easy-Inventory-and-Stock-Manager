@@ -15,7 +15,7 @@ class ProdDownload {
 
 	public function __construct() {
 		add_action('admin_enqueue_scripts', [$this, 'enqueueRollbackScript']);
-		add_action('manage_posts_extra_tablenav', [$this,'add_custom_download_button']);
+	//	add_action('manage_posts_extra_tablenav', [$this,'add_custom_download_button']);
 		add_action('wp_ajax_download_products_csv', [$this,'download_products_csv']);
 	}
 
@@ -85,7 +85,7 @@ class ProdDownload {
 
 	public function add_custom_download_button($which) {
 		echo '<div class="alignleft actions"  style=" display: flex; gap: 10px;">';
-		echo '<button id="custom-download-button" class="button">Download Products as CSV</button>';
+		echo '<button id="custom-download-button" class="button">Export Inventory</button>';
 		echo '</div>';
 
 	}      

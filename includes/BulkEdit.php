@@ -33,10 +33,10 @@ class BulkEdit {
 			'add_edit_icon_to_columns',
 		]);
 
-		add_action('manage_posts_extra_tablenav', [
+		/*add_action('manage_posts_extra_tablenav', [
 			$this,
 			'custom_product_list_title',
-		]);
+		]);*/
 	}
 
 	public function add_product_list_view_nonce( $url ) {

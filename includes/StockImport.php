@@ -39,9 +39,16 @@ class StockImport {
 
 	public function add_custom_import_button($which) {
 
-		echo '<div class="alignleft actions">';
+		echo '<div class="alignleft actions"  style=" display: flex; gap: 10px;">';
+	      
+		$img = plugins_url("../assets/easy-inventory-management-logo.png", __FILE__);
+	
+		echo "<img src= $img width='32' height='32'/ alt ='Inventory Manager'>";
+		echo '<h2 style="color:#7F54B3; text-align: bottom;"> Inventory Manager</h2>';
+		echo '<button id="custom-download-button" class="button" >Export Inventory</button>';
 		echo '<input type="file" id="file" accept=".csv">';
-		echo '<button id="custom-upload-button" class="button">Upload CSV</button>';
+		echo '<button id="custom-upload-button" class="button" >Import CSV</button>';
+		echo '<button id="rollback-button" class="button" disabled >Rollback Inventory</button>';
 		echo '</div>';
 
 	}      
