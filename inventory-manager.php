@@ -17,7 +17,6 @@
  * Text Domain: inventory-manager
  * Domain Path: /languages
  * License:     GPL v3
-
  * Woo: 18734003831018:688f6b7c7f14a869ddd034018d955b73
  *
  * Copyright (C) Smackcoders. - All Rights Reserved under Smackcoders Proprietary License
@@ -46,7 +45,6 @@ $oneClickReversal = new OneClickReversal();
 $bulkEdit = new BulkEdit();
 $prodDownload = new ProdDownload();
 $stockImport = new StockImport();
-//$vis = new VisualIndicator();
 
 class ESIM {
 
