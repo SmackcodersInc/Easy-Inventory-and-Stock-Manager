@@ -1,6 +1,6 @@
 <?php
 /**
- * Inventory Manager plugin file.
+ * Easy Inventory And Stock Manager plugin file.
  *
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
@@ -42,8 +42,11 @@ class ProdDownload {
 		$args = array(
 			'post_type' => 'product',
 			'posts_per_page' => -1,
+			'post_status'    => 'publish'
 		);
 		$products = get_posts($args);
+	
+
 		
 		$csv_output = array();
 		$csv_output[] = array('ID', 'name', '_sku', '_price', '_stock', '_regular_price','_sale_price','_sold_individuality','_low_stock_amount','_customer_returns','_gross_profit','_weight','_height','_length','_width','_back_orders');
@@ -78,8 +81,9 @@ class ProdDownload {
 		$csv = '';
 		foreach ($csv_data as $row) {
 			// Escape special characters and wrap each field in double quotes
-			$csv .= '"' . implode('","', array_map('esc_html', $row)) . '"' . "\n";
+			$csv .= '"' . implode('","', array_map('html_entity_decode', $row)) . '"' . "\n";
 		}
+	
 		wp_send_json_success($csv);
 	}
 

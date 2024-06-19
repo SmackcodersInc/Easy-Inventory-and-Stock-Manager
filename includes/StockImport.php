@@ -1,6 +1,6 @@
 <?php
 /**
- * Inventory Manager plugin file.
+ * Easy Inventory And Stock Manager plugin file.
  *
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
@@ -43,12 +43,12 @@ class StockImport {
 
 		$img = plugins_url("../assets/easy-inventory-management-logo.png", __FILE__);
 
-		echo "<img src= $img width='32' height='32'/ alt ='Inventory Manager'>";
-		echo '<h2 style="color:#7F54B3; text-align: bottom;"> Inventory Manager</h2>';
+		echo "<img src= $img width='32' height='32' alt ='Easy Inventory And Stock Manager'>";
+		echo '<h2 style="color:#7F54B3; text-align: bottom;"> Easy Inventory And Stock Manager</h2>';
 		echo '<button id="custom-download-button" class="button" >Export Inventory</button>';
-		echo '<input type="file" id="file" accept=".csv">';
+		echo '<input type="file" id="file" style="width: 200px;" accept=".csv">';
 		echo '<button id="custom-upload-button" class="button" >Import CSV</button>';
-		echo '<button id="rollback-button" class="button" disabled >Rollback Inventory</button>';
+		echo '<button id="rollback-button" class="button" style="position: absolute; right: 0;" disabled >Rollback Inventory</button>';
 		echo '</div>';
 
 	}   

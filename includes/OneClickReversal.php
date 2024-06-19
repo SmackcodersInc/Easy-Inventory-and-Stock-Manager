@@ -1,6 +1,6 @@
 <?php
 /**
- * Inventory Manager plugin file.
+ * Easy Inventory And Stock Manager plugin file.
  *
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
@@ -14,10 +14,10 @@ if (!defined('ABSPATH')) {
 class OneClickReversal {
 
 	public function __construct() {
-		add_action('wp_ajax_rollback_sale_prices', [
-			$this,
-			'rollbackSalePricesCallback',
-		]);
+		// add_action('wp_ajax_rollback_sale_prices', [
+		// 	$this,
+		// 	'rollbackSalePricesCallback',
+		// ]);
 	}
 
 	public function rollbackSalePricesCallback() {

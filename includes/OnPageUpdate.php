@@ -1,6 +1,6 @@
 <?php
 /**
- * Inventory Manager plugin file.
+ * Easy Inventory And Stock Manager plugin file.
  *
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */

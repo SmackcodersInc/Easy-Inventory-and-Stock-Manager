@@ -1,4 +1,4 @@
-=== Inventory Manager ===
+=== Easy Inventory And Stock Manager ===
 Contributors: smackcoders, smacksupport
 Donate link: https://www.smackcoders.com/contact-us.html
 Requires at least: 5.0
@@ -11,7 +11,7 @@ Author URI: https://www.smackcoders.com
 Tags: 
 License: GPLv2 or later
 
-Inventory Manager:  Your one-stop shop for a stress-free stockroom. Download Now!
+Easy Inventory And Stock Manager:  Your one-stop shop for a stress-free stockroom. Download Now!
 
 
 == Description ==
@@ -20,7 +20,7 @@ Simplify Your Stock! **Easy edits, bulk actions, clear tracking.**  Manage your 
 
 = Streamline Your WooCommerce Inventory in Minutes! =
 
-Inventory Manager puts you in total control.  Edit product details, bulk update prices, and track everything from low stock to damaged items - all within your WooCommerce dashboard.  Stop wasting time and reduce errors with this powerful, user-friendly plugin. Download now and take the stress out of inventory management!
+Easy Inventory And Stock Manager puts you in total control.  Edit product details, bulk update prices, and track everything from low stock to damaged items - all within your WooCommerce dashboard.  Stop wasting time and reduce errors with this powerful, user-friendly plugin. Download now and take the stress out of inventory management!
 
 ## Features Spotlight: Tame the Inventory Chaos 
 
@@ -36,14 +36,14 @@ Inventory Manager puts you in total control.  Edit product details, bulk update 
 * WPML compatibility
 
 == Screenshots ==
-1. Inventory Manager Options
+1. Easy Inventory And Stock Manager Options
 2. Inventory And Stock Custom Screen Options
 
 == FREQUENTLY ASKED QUESTIONS ==
 
-= What is Inventory Manager? =
+= What is Easy Inventory And Stock Manager? =
 
-Inventory Manager is a **WooCommerce plugin** that acts as your central hub for managing everything inventory-related.  Imagine it as a command center for your online store's stock, allowing you to:
+Easy Inventory And Stock Manager is a **WooCommerce plugin** that acts as your central hub for managing everything inventory-related.  Imagine it as a command center for your online store's stock, allowing you to:
 
 *  **Effortlessly update product details** like SKUs, pricing, and quantities directly from a list view. No more navigating back and forth between product pages!
 *  **Bulk edit multiple products** at once, saving you tons of time when making price adjustments or updating stock levels.
@@ -55,7 +55,7 @@ Inventory Manager is a **WooCommerce plugin** that acts as your central hub for 
 
 ## Streamline Inventory Management with Real-Time Efficiency
 
-**Boost efficiency and customer satisfaction** with comprehensive inventory management for your WooCommerce store. Inventory Manager empowers you with:
+**Boost efficiency and customer satisfaction** with comprehensive inventory management for your WooCommerce store. Easy Inventory And Stock Manager empowers you with:
 
 * **Centralized Control:** Manage all inventory aspects – SKUs, pricing, stock levels – from a single, intuitive interface. 
 * **Effortless Bulk Actions:** Update prices, sales, and inventory for multiple products simultaneously, saving you valuable time.
