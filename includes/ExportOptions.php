@@ -299,7 +299,7 @@ if (empty($wp_filesystem)) {
     \WP_Filesystem(); // Initialize WP_Filesystem
 }
         if (empty($file) || empty($destination_path)) {
-            return new \WP_Error('missing_data', __('File or destination path is missing.','easy-inventory-and-stock-manager'));
+            return new \WP_Error('missing_data', __('File or destination path is missing.','easy-inventory-and-stock-manager-pro'));
         }
     
         // Ensure the directory exists
@@ -323,7 +323,7 @@ if (empty($wp_filesystem)) {
         // Move file to user-specified destination
         $new_file_path = trailingslashit($destination_path) . $filename;
         if (!$wp_filesystem->move($uploaded_file['file'], $new_file_path)) {
-            return new \WP_Error('move_error', __('Failed to move uploaded file.','easy-inventory-and-stock-manager'));
+            return new \WP_Error('move_error', __('Failed to move uploaded file.','easy-inventory-and-stock-manager-pro'));
         }
     
         return $new_file_path; // Return final file path
