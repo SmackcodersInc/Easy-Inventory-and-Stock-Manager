@@ -28,7 +28,7 @@ class EISM_Log
         ]);
         add_action('wp_ajax_deleteBackup', [
             $this,
-            'eism_deleteBackup',
+            'eism_deletebackup',
         ]);
 
         add_action('wp_ajax_backup', [
