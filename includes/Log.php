@@ -6,7 +6,7 @@
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
 
-namespace Smackcoders\EISM;
+namespace Smackcoders\EISMPRO;
 
 if (!defined('ABSPATH')) {
     exit();
@@ -16,6 +16,7 @@ class EISM_Log
 {
     public function __construct()
     {
+       
         add_action('admin_menu', [$this, 'eism_inventory_logs_menu']);
 
         add_action('wp_ajax_fetch_backup_logs', [
@@ -39,6 +40,7 @@ class EISM_Log
             $this,
             'eism_rollback',
         ]);
+    
     }
 
  

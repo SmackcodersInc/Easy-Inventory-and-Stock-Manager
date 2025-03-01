@@ -6,7 +6,7 @@
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
 
-namespace Smackcoders\EISM;
+namespace Smackcoders\EISMPRO;
 
 if (!defined('ABSPATH')) {
     exit();
@@ -16,6 +16,13 @@ class EISM_OnPageUpload
 {
     public function __construct()
     {
+
+        if (!function_exists('is_plugin_active')) {
+			include_once ABSPATH . 'wp-admin/includes/plugin.php';
+			include_once( ABSPATH . 'wp-includes/pluggable.php' );
+		}
+        
+        if (!is_plugin_active('easy-inventory-and-stock-manager/easy-inventory-and-stock-manager.php')) {
         add_filter('manage_edit-product_columns', [
             $this,
             'eism_custom_product_columns',
@@ -27,6 +34,7 @@ class EISM_OnPageUpload
         add_action('manage_product_posts_custom_column', [
             $this,
             'eism_custom_product_filter_column_data'], 10, 2);
+        }
     }
     function myFilterScreenOption($keep, $option, $value)
     {

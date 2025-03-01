@@ -6,7 +6,7 @@
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
 
-namespace Smackcoders\EISM;
+namespace Smackcoders\EISMPRO;
 
 if (!defined('ABSPATH')) {
     exit();
@@ -17,21 +17,28 @@ class EISM_ExportOptions
 {
     public function __construct()
     {
-        add_action('admin_head', [$this, 'add_export_options']);
-        add_action('wp_ajax_get_export_data', [
-            $this,
-            'eism_exportOptions',
-        ]);
-        add_action('wp_ajax_saveexport', [
-            $this,
-            'eism_exportProcess',
-        ]);
-        add_action('wp_ajax_import', [
-            $this,
-            'eism_importProcess',
-        ]);
+        if (!function_exists('is_plugin_active')) {
+            include_once ABSPATH . 'wp-admin/includes/plugin.php';
+            include_once( ABSPATH . 'wp-includes/pluggable.php' );
+        }
+        if (!is_plugin_active('easy-inventory-and-stock-manager/easy-inventory-and-stock-manager.php')) {
+  
+            add_action('admin_head', [$this, 'add_export_options']);
+            add_action('wp_ajax_get_export_data', [
+                $this,
+                'eism_exportOptions',
+            ]);
+            add_action('wp_ajax_saveexport', [
+                $this,
+                'eism_exportProcess',
+            ]);
+            add_action('wp_ajax_import', [
+                $this,
+                'eism_importProcess',
+            ]);
+        }
     }
-
+    
     public function eism_exportOptions()
     {
         check_ajax_referer('custom_admin_ajax_nonce', 'nonce');

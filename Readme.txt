@@ -1,4 +1,4 @@
-=== Easy Inventory And Stock Manager ===
+=== Easy Inventory And Stock Manager Pro ===
 Contributors: smackcoders, smacksupport
 Donate link: https://www.smackcoders.com/contact-us.html
 Requires at least: 5.0

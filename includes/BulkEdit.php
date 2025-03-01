@@ -6,7 +6,7 @@
  * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
  */
 
-namespace Smackcoders\EISM;
+namespace Smackcoders\EISMPRO;
 
 if (!defined('ABSPATH')) {
     exit();

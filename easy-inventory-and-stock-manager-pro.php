@@ -5,7 +5,7 @@
  *
  * Easy Inventory And Stock Manager plugin file.
  *
- * @package   Smackcoders\EISM
+ * @package   Smackcoders\EISMPRO
  *
  * @wordpress-plugin
  * Plugin Name: Easy Inventory And Stock Manager Pro
@@ -14,7 +14,7 @@
  * Description: Easy stock management plugin for Easy Inventory And Stock Managers
  * Author:      Smackcoders
  * Author URI:  https://www.smackcoders.com/wordpress.html
- * Text Domain: easy-inventory-and-stock-manager
+ * Text Domain: easy-inventory-and-stock-manager-pro
  * License:     GPL v2
  * Woo: 18734003831018:688f6b7c7f14a869ddd034018d955b73
  * Copyright (C) Smackcoders. - All Rights Reserved under Smackcoders Proprietary License
@@ -23,13 +23,13 @@
  * You can contact Smackcoders at email address info@smackcoders.com.
  */
 
-namespace Smackcoders\EISM;
+namespace Smackcoders\EISMPRO;
 
 if (!defined('ABSPATH')) {
 	exit();
 } // Exit if accessed directly
 
-use Smackcoders\EISM\includes;
+use Smackcoders\EISMPRO\includes;
 
 define('ESIMDIR', plugin_dir_path(__FILE__));
 $controller = glob(__DIR__ . '/includes/*.php');
