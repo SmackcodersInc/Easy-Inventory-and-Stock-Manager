@@ -1,0 +1,427 @@
+#smack-easyinv-popover {
+    display: none;
+    /* position: absolute; */
+    /* background: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px; */
+    width: 120px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.woocommerce-embed-page .wrap {
+    position: relative !important;
+    width: 95%;
+    overflow-x: hidden !important;
+    overflow-y: scroll;
+}
+
+@media (min-width: 1336px) {
+    .woocommerce-embed-page .wrap {
+        width: 98%;
+    }
+}
+
+.woocommerce-admin-page #wpcontent,
+.woocommerce-admin-page.woocommerce_page_wc-admin #wpbody-content,
+.woocommerce-embed-page #wpbody-content,
+.woocommerce-embed-page #wpcontent {
+    overflow-x: visible !important;
+}
+
+.wp-list-table {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+    table-layout: fixed;
+}
+
+.widefat thead tr,
+.widefat thead tr,
+.widefat tfoot tr,
+.widefat tfoot tr {
+    background: #fff !important;
+}
+
+.widefat.posts thead th:not(.check-column):not(.column-featured),
+.widefat.posts thead td:not(.check-column):not(.column-featured),
+.widefat.posts tbody th:not(.check-column):not(.column-featured),
+.widefat.posts tbody td:not(.check-column):not(.column-featured),
+.widefat.posts tfoot th:not(.check-column):not(.column-featured),
+.widefat.posts tfoot td:not(.check-column):not(.column-featured) {
+    min-width: 90px;
+}
+
+.widefat thead tr th,
+.widefat thead tr th a span,
+.widefat thead tr td,
+.widefat tfoot tr th,
+.widefat tfoot tr td {
+    text-wrap: nowrap;
+}
+
+.widefat thead tr th a {
+    display: flex;
+}
+
+.updates-table tbody td.check-column,
+.widefat tbody th.check-column,
+.widefat tfoot td.check-column,
+.widefat thead td.check-column {
+    padding: 11px 0 0 3px;
+    position: sticky;
+    left: 0;
+    background: inherit !important;
+    z-index: 1;
+}
+
+table.wp-list-table .column-name,
+table.wp-list-table th .column-name {
+    position: sticky;
+    left: 27px;
+    min-width: 160px !important;
+    background: inherit !important;
+    z-index: 1;
+}
+
+table.wp-list-table .column-is_in_stock {
+    position: sticky;
+    left: 206px;
+    background: inherit !important;
+    z-index: 1;
+}
+
+table.wp-list-table .column-is_in_stock.sticky-left {
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+
+.alternate,
+.striped>tbody>:nth-child(even),
+ul.striped>:nth-child(even) {
+    background-color: #fff;
+}
+
+#smack-easyinv-popover-rollback {
+    position: relative;
+}
+
+#smack-easyinv-popover-rollback:hover::after {
+    content: 'Rollback';
+    position: absolute;
+    font-size: 8px;
+    text-wrap: nowrap;
+    right: -6px;
+    bottom: -12px;
+}
+
+#smack-easyinv-popover-set .spinner,
+#smack-easyinv-popover-cancel .spinner,
+#smack-easyinv-popover-rollback .spinner {
+    margin: 0;
+}
+
+.smack-easyinv-edit-column::before {
+    color: #888;
+}
+
+.smack-easyinv-edit-column::after {
+    content: 'Edit All';
+    font-size: 12px;
+    font-weight: 600;
+    font-family: system-ui;
+    color: #888;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.smack-easyinv-edit-column {
+    margin-left: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.save-cancel-buttons {
+    display: 'flex';
+    padding: 0 8px;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+
+
+/* INVENTORY LOGS */
+
+.inventory-logs.wrap,
+.backup-restore-logs.wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.inventory-logs-table,
+.backup-restore-logs-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.inventory-logs-table th,
+.backup-restore-logs-table th {
+    background-color: #fff;
+    color: #2c3338 !important;
+    padding: 10px;
+    text-align: center !important;
+}
+
+.inventory-logs-table th,
+.inventory-logs-table td .backup-restore-logs-table th,
+.backup-restore-logs-table td {
+    padding: 8px;
+    text-align: center;
+}
+
+.inventory-logs-table td.actions .dashicons,
+.backup-restore-logs-table td.actions .dashicons {
+    color: #888;
+
+    border-radius: 50px;
+    padding: 5px;
+    scale: 0.9;
+    margin-right: 4px;
+}
+
+.inventory-logs-table td.actions .dashicons:hover,
+.backup-restore-logs-table td.actions .dashicons:hover {
+/* 
+    color: #fff; */
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+/* BACKUP RESTORE */
+.smack-easyinv-backup-popover {
+    position: absolute;
+    right: 1rem;
+    top: 100%;
+    background-color: #fff;
+    z-index: 1;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 2px -5px 28px #0000001a;
+    width: 250px;
+    padding: 8px 8px 1rem 1rem;
+}
+
+.smack-easyinv-backup-popover:before {
+    content: '';
+    border: 8px solid #fff;
+    position: absolute;
+    top: -16px;
+    right: 1.2rem;
+    border-left-color: transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+}
+
+.smack-easyinv-backup-popover.rollback:before {
+    right: 5.7rem;
+}
+
+#inventoryLogTable_wrapper select.dt-input,
+#backupRestoreTable_wrapper select.dt-input {
+    min-width: 48px;
+    line-height: 1.5;
+}
+
+table.dataTable thead>tr>th.dt-orderable-asc,
+table.dataTable thead>tr>th.dt-orderable-desc,
+table.dataTable thead>tr>th.dt-ordering-asc,
+table.dataTable thead>tr>th.dt-ordering-desc,
+table.dataTable thead>tr>td.dt-orderable-asc,
+table.dataTable thead>tr>td.dt-orderable-desc,
+table.dataTable thead>tr>td.dt-ordering-asc,
+table.dataTable thead>tr>td.dt-ordering-desc {
+    padding: 1rem;
+}
+
+table.dataTable>tbody>tr>th,
+table.dataTable>tbody>tr>td {
+    padding: 8px !important;
+    height: 40px;
+}
+
+td.dt-empty {
+    width: 100vw;
+}
+
+
+#inventoryLogTable_wrapper table.widefat,
+#backupRestoreTable_wrapper table.widefat {
+    border: none;
+    box-shadow: none;
+}
+
+#inventoryLogTable_wrapper .dt-paging,
+#backupRestoreTable_wrapper .dt-paging {
+    /* margin: 20px 0; */
+}
+
+#inventoryLogTable_wrapper .dt-paging nav,
+#backupRestoreTable_wrapper .dt-paging nav {
+    display: flex;
+    gap: 4px;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button,
+#backupRestoreTable_wrapper .dt-paging-button {
+    display: inline-block;
+    padding: 6px 11px;
+    font-size: 13px;
+    color: #007cba;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button:hover,
+#backupRestoreTable_wrapper .dt-paging-button:hover {
+    border: 1px solid #007cba;
+    color: #007cba !important;
+    background: transparent;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button.disabled,
+#inventoryLogTable_wrapper .dt-paging-button.disabled:hover,
+#backupRestoreTable_wrapper .dt-paging-button.disabled,
+#backupRestoreTable_wrapper .dt-paging-button.disabled:hover {
+    color: #aaa;
+    background-color: #f7f7f7;
+    cursor: not-allowed;
+    border-color: #ddd;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button.current,
+#backupRestoreTable_wrapper .dt-paging-button.current {
+    background-color: #007cba;
+    color: #fff !important;
+    border-color: #007cba;
+    cursor: default;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button.current:hover,
+#backupRestoreTable_wrapper .dt-paging-button.current:hover {
+    background-color: #007cba;
+}
+
+#inventoryLogTable_wrapper .dt-paging-button.first,
+#inventoryLogTable_wrapper .dt-paging-button.last,
+#backupRestoreTable_wrapper .dt-paging-button.first,
+#backupRestoreTable_wrapper .dt-paging-button.last {
+    font-size: 13px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+/* Hide the default checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 24px;
+}
+
+/* The circle inside the slider */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* When the checkbox is checked */
+.switch input:checked+.slider {
+    background-color: #2271b1;
+}
+
+/* Move the circle inside the slider */
+.switch input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+.easyinv-spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.08);
+    z-index: 9998;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.easyinv-spinner {
+    /* position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); */
+}
+
+div.dt-container .dt-search input {
+    line-height: 1;
+}
+
+.table-view-list {
+    width: 104%;
+}
+
+@media (min-width: 1336px) {
+    .table-view-list {
+        width: 100%;
+    }
+}
+
+#backupRestoreTable_wrapper {
+    width: 100% !important;
+}
+
+#backupRestoreTable {
+    width: 100% !important;
+    table-layout: fixed;
+    /* Optional: Ensures equal spacing */
+}

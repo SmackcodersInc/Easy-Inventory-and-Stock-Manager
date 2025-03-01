@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Easy Inventory And Stock Manager plugin file.
  *
@@ -8,287 +9,202 @@
 namespace Smackcoders\EISM;
 
 if (!defined('ABSPATH')) {
-	exit();
+    exit();
 } // Exit if accessed directly
 
-class BulkEdit {
+class EISM_BulkEdit
+{
+    public function __construct()
+    {
+        add_action('wp_ajax_updatepost', [
+            $this,
+            'eism_oneClickEdit',
+        ]);
 
-	public function __construct() {
-		add_action(
-			'manage_product_posts_custom_column',
-			[$this, 'custom_product_list_sale_price_row'],
-			10,
-			2
-		);
-		add_filter( 'woocommerce_admin_url', [
-			$this,'add_product_list_view_nonce'] );
+        add_action('wp_ajax_rollback', [
+            $this,
+            'eism_rollBackMeta',
+        ]);
 
-		add_action('wp_ajax_save_sale_price_changes', [
-			$this,
-			'save_sale_price_changes_ajax',
-		]);
+        add_filter('manage_edit-product_columns', [
+            $this,
+            'add_edit_icon_to_columns',
+        ]);
 
-		add_filter('manage_edit-product_columns', [
-			$this,
-			'add_edit_icon_to_columns',
-		]);
+        /*add_action('manage_posts_extra_tablenav', [
+            $this,
+            'custom_product_list_title',
+        ]);*/
+    }
 
-		/*add_action('manage_posts_extra_tablenav', [
-			$this,
-			'custom_product_list_title',
-		]);*/
-	}
 
-	public function add_product_list_view_nonce( $url ) {
-	//	if ( isset( $_GET['post_type'] ) && $_GET['post_type'] === 'product' ) {
 
-			$nonce = wp_create_nonce( 'product_list_view_nonce' );
-			$url = add_query_arg( 'nonce', $nonce, $url );
-	//	}
 
-		return $url;
-	}
 
-	public function custom_product_list_title() {
-		$screen = get_current_screen();
+    public function add_edit_icon_to_columns($columns)
+    {
+        $columns['sku'] = 'SKU';
+        $columns['price'] = 'Price';
+        $columns['sale_price'] = 'Sale Price';
+        $columns['regular_price'] = 'Regular Price';
+        $columns['stock'] = 'Stock Count';
+        $columns['weight'] = 'Weight';
+        $columns['height'] = 'Height';
+        $columns['width'] = 'Width';
+        $columns['length'] = 'Length';
+        $columns['low_stock_amount'] = 'Low Stock Threshold';
+        return $columns;
+    }
 
-		// Check if the current screen is the product list screen
-		if (is_admin() && 'edit-product' === $screen->id) { ?>
-		<div class="custom-product-list-title">
-		
-		<h2>Easy Inventory And Stock Manager</h2>
-		</div>
-<?php }
-	}
+    public function eism_rollBackMeta()
+    {
+        //  error_reporting(E_ALL); ini_set('display_errors', 1);
 
-	public function add_edit_icon_to_columns($columns) {
-		$columns['sku'] = 'SKU  <span class="dashicons dashicons-edit"></span>';
-		$columns['price'] =
-			'Price  <span class="dashicons dashicons-edit"></span>';
-		$columns['sale_price'] =
-			'Sale Price  <span class="dashicons dashicons-edit"></span>';
-		$columns['regular_price'] =
-			'Regular Price <span class="dashicons dashicons-edit"></span>';
-		$columns['stock'] =
-			'Stock Count   <span class="dashicons dashicons-edit"></span>';
-		$columns['weight'] =
-			'Weight  <span class="dashicons dashicons-edit"></span>';
-		$columns['height'] =
-			'Height  <span class="dashicons dashicons-edit"></span>';
-		$columns['width'] =
-			'Width  <span class="dashicons dashicons-edit"></span>';
-		$columns['length'] =
-			'Length  <span class="dashicons dashicons-edit"></span>';
-		$columns['low_stock_amount'] =
-			'Low Stock Threshold <span class="dashicons dashicons-edit"></span>';
 
-		return $columns;
-	}
+        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        global $wpdb;
+        // Check if nonce is valid
+       
 
-	public function custom_product_list_sale_price_row($column, $post_id) {
-		//if ( isset( $_GET["nonce"] ) && wp_verify_nonce( $_GET["nonce"], 'product_list_view_nonce' ) ) {
+        if (isset($_POST['data'])) {
+            // Step 1: Unslash raw input data
+            $json_data = wp_unslash( sanitize_text_field( wp_unslash( $_POST['data'] ) ) );
+        
+            // Step 2: Decode JSON into an associative array
+            $data = json_decode($json_data, true);
+        
+            // Step 3: Validate JSON structure and sanitize input
+            if (!is_array($data) || !isset($data['productId']) || !isset($data['colClass'])) {
+                wp_send_json_error(['message' => 'Invalid data format'], 400);
+                return;
+            }
+        
+            // Step 4: Sanitize extracted values
+            $product_id = isset($data['productId']) ? intval($data['productId']) : 0;
+            $meta_key = isset($data['colClass']) ? sanitize_text_field($data['colClass']) : '';
+        
+            // Now you can safely use $product_id and $meta_key
+        }
 
-			global $pagenow;
-		if (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'sku' == $column && ( isset($_GET['orderby']) && 'sku' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_sku', true);
-			echo '<div class="sku-edit-container">
-					<input type="text" class="sku-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				esc_html($sale_price) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'price' == $column && ( isset($_GET['orderby']) && 'price' == sanitize_text_field($_GET['orderby']) )
-				
-			) {
-			$sale_price = get_post_meta($post_id, '_price', true);
-			echo '<div class="price-edit-container">
-					<input type="number" class="price-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				floatval($sale_price) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'regular_price' == $column && ( isset($_GET['orderby']) && 'Regular Price' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_regular_price', true);
-			echo '<div class="regular-price-edit-container">
-					<input type="number" class="regular-price-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				floatval($sale_price) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'sale_price' == $column && ( isset($_GET['orderby']) && 'Sale Price' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_sale_price', true);
-			echo '<div class="sale-price-edit-container">
-					<input type="number" class="sale-price-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				floatval($sale_price) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'stock' == $column && ( isset($_GET['orderby']) && 'Stock Count' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_stock', true);
-			echo '<div class="stock-edit-container">
-					<input type="number" class="stock-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				intval($sale_price ) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type'] )== 'product' &&
-				'weight' == $column && ( isset($_GET['orderby']) && 'Weight' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_weight', true);
-			echo '<div class="weight-edit-container">
-					<input type="text" class="weight-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				intval($sale_price ) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'height' == $column && ( isset($_GET['orderby']) && 'Height' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_height', true);
-			echo '<div class="height-edit-container">
-					<input type="text" class="height-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				intval($sale_price) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'width' == $column && ( isset($_GET['orderby']) && 'Width' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_width', true);
-			echo '<div class="width-edit-container">
-					<input type="number" class="width-edit" data-post-id="' .
-				esc_html( $post_id) .
-				'" value="' .
-				intval($sale_price ) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'length' == $column && ( isset($_GET['orderby']) && 'Length' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_length', true);
-			echo '<div class="length-edit-container">
-					<input type="number" class="length-edit" data-post-id="' .
-				esc_html( $post_id ) .
-				'" value="' .
-				intval($sale_price ) .
-				'" />
-					</div>';
-		} elseif (
-				'edit.php' == $pagenow &&
-				isset($_GET['post_type']) &&
-				sanitize_text_field($_GET['post_type']) == 'product' &&
-				'low_stock_amount' == $column && ( isset($_GET['orderby']) && 'Low Stock Threshold' == sanitize_text_field($_GET['orderby']) )
-			) {
-			$sale_price = get_post_meta($post_id, '_low_stock_amount', true);
-			echo '<div class="threshold-edit-container">
-					<input type="number" class="threshold-edit" data-post-id="' .
-				intval($post_id) .
-				'" value="' .
-				intval($sale_price) .
-				'" />
-					</div>';
-		}
-		// }
-		// else
-		// {
-		// 	wp_die('Security check failed');
-		// }
 
-	}
 
-	// Handle AJAX request to save Sale Price changes
-	public function save_sale_price_changes_ajax() {
-		check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        // Verify that the product exists
+        if (get_post_type($product_id) !== 'product') {
+            wp_send_json_error(['message' => 'Invalid product ID'], 404);
+            return;
+        }
+        $table_name = $wpdb->prefix . "product_meta_rollback";
+        /* phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared */
+        $row = $wpdb->get_row(
+            $wpdb->prepare(
+                "SELECT prev_meta FROM $table_name WHERE product_id = %d AND meta_key = %s ORDER BY updated_at DESC LIMIT 1",
+                $product_id,
+                $meta_key
+            ),
+            ARRAY_A
+        );
+/* phpcs:enable */
+        //  return $row ? maybe_unserialize($row['prev_meta']) : null;
 
-		if (isset($_POST['post_id']) && isset($_POST['sku'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = sanitize_text_field($_POST['sku']);
-			update_post_meta($post_id, '_sku', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['price'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = floatval($_POST['price']);
-			update_post_meta($post_id, '_price', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['regular_price'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = floatval($_POST['regular_price']);
-			update_post_meta($post_id, '_regular_price', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['sale_price'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = floatval($_POST['sale_price']);
-			update_post_meta($post_id, '_sale_price', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['stock'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['stock']);
-			update_post_meta($post_id, '_stock', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['weight'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['weight']);
-			update_post_meta($post_id, '_weight', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['height'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['height']);
-			update_post_meta($post_id, '_height', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['length'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['length']);
-			update_post_meta($post_id, '_length', $sale_price);
-		} elseif (isset($_POST['post_id']) && isset($_POST['width'])) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['width']);
-			update_post_meta($post_id, '_width', $sale_price);
-		} elseif (
-			isset($_POST['post_id']) &&
-			isset($_POST['low_stock_amount'])
-		) {
-			$post_id = intval($_POST['post_id']);
-			$sale_price = intval($_POST['low_stock_amount']);
-			update_post_meta($post_id, '_low_stock_amount', $sale_price);
-		}
+        //$updated = update_post_meta($product_id, $meta_key, $meta_value);
+        $meta_value = $row['prev_meta'];
+        //  if ($updated) {
+        $response = [
+            'successed' => true,
+            'primaryValue' => $meta_value,
+            'colClass' => $meta_key
+        ];
 
-		wp_die();
-	}
+        wp_send_json_success($response);
+        // } else {
+        //  wp_send_json_error(['message' => 'Failed to update post meta'], 500);
+        // }
+    }
+
+    public function eism_oneClickEdit()
+    {
+
+        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        global $wpdb;
+        // Check if nonce is valid
+       
+
+        // Parse the incoming data
+        if (isset($_POST['data'])) {
+        $json_data = wp_unslash( sanitize_text_field( wp_unslash( $_POST['data'] ) ) );
+
+        // Step 2: Decode JSON into an associative array
+        $data = json_decode($json_data, true);
+
+        if (!$data || !isset($data['productId']) || !isset($data['colClass']) || !isset($data['primaryValue'])) {
+            wp_send_json_error(['message' => 'Invalid data format'], 400);
+            return;
+        }
+    }
+
+        $product_id = intval($data['productId']);
+        $meta_key = sanitize_text_field($data['colClass']);
+        $meta_value = sanitize_text_field($data['primaryValue']);
+        $from_value = sanitize_text_field($data['secondaryFromValue']);
+        $to_value   = sanitize_text_field($data['secondaryToValue']);
+
+
+        $prev_meta = get_post_meta($product_id, '_' . $meta_key, true);
+        if (!empty($from_value) &&  !empty($from_value)) {
+            $from_value = \DateTime::createFromFormat('Y-m-d', $from_value)->getTimestamp();
+            $to_value   = \DateTime::createFromFormat('Y-m-d', $to_value)->getTimestamp();
+        }
+
+        $prev_from = get_post_meta($product_id, '_sale_price_dates_from', true);
+        $prev_to   = get_post_meta($product_id, '_sale_price_dates_to', true);
+
+
+        if (
+            (!empty($prev_meta) && $prev_meta !== $meta_value) ||
+            (!empty($prev_from) && $prev_from !== $from_value) ||
+            (!empty($prev_to) && $prev_to !== $to_value)
+        ) {
+            // Save previous value in rollback table
+            $wpdb->insert(
+                $wpdb->prefix . "product_meta_rollback",
+                [
+                    'product_id'  => $product_id,
+                    'meta_key'    => $meta_key,
+                    'prev_meta'   => $prev_meta,
+                    'prev_from'   => $prev_from,
+                    'prev_to'     => $prev_to,
+                ],
+                ['%d', '%s', '%s', '%s', '%s']
+            );
+        }
+        // Verify that the product exists
+        if (get_post_type($product_id) !== 'product') {
+            wp_send_json_error(['message' => 'Invalid product ID'], 404);
+            return;
+        }
+
+     
+
+        $updated = update_post_meta($product_id, '_' . $meta_key, $meta_value);
+        if ($meta_key === 'sale_price') {
+            update_post_meta($product_id, '_price', $meta_value);
+            update_post_meta($product_id, '_sale_price_dates_from', $from_value);
+            update_post_meta($product_id, '_sale_price_dates_to', $to_value);
+        }
+        if ($updated) {
+            $response = [
+                'successed' => true,
+                'primaryValue' => $meta_value,
+                'secondaryFromValue' => $from_value,
+                'secondaryToValue' => $to_value
+            ];
+
+            wp_send_json_success($response);
+        } else {
+            wp_send_json_error(['message' => 'Failed to update post meta'], 500);
+        }
+    }
+
+
 }
 ?>

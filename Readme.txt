@@ -2,10 +2,10 @@
 Contributors: smackcoders, smacksupport
 Donate link: https://www.smackcoders.com/contact-us.html
 Requires at least: 5.0
-Tested up to: 6.4.2
+Tested up to: 6.7
 Stable tag: 1.0
 Version: 1.0
-Requires PHP: 5.2.4
+Requires PHP: 7.4
 Author: smackcoders
 Author URI: https://www.smackcoders.com
 Tags: 
