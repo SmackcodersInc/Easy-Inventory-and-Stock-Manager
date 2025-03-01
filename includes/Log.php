@@ -360,23 +360,23 @@ $products = $wpdb->get_results($query);
 
     public function eism_inventory_logs_menu()
     {
-        add_submenu_page(
-            'edit.php?post_type=product',
-            'Inventory Logs',
-            'Inventory Logs',
-            'manage_options',
-            'smackcoders_eism_inventory_logs',
-            [$this, 'inventory_logs_page']
-        );
+            if (!function_exists('is_plugin_active')) {
+                include_once ABSPATH . 'wp-admin/includes/plugin.php';
+                include_once( ABSPATH . 'wp-includes/pluggable.php' );
+            }
+            
+            if (!is_plugin_active('easy-inventory-and-stock-manager-pro/easy-inventory-and-stock-manager-pro.php')) {
+          
 
-        add_submenu_page(
-            'edit.php?post_type=product',
-            'Inventory Backup/Restore',
-            'Inventory Backup/Restore',
-            'manage_options',
-            'smackcoders_eism_backup_restore',
-            [$this, 'backup_restore_page']
-        );
+                add_submenu_page(
+                    'edit.php?post_type=product',
+                    'Inventory Logs',
+                    'Inventory Logs',
+                    'manage_options',
+                    'smackcoders_eism_inventory_logs',
+                    [$this, 'inventory_logs_page']
+                );
+            }
       
     }
 
