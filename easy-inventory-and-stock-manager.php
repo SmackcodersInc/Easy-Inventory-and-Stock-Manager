@@ -57,22 +57,29 @@ class ESIM {
 	}
 
 	public function enqueueRollbackScript() {
+
 		$screen = get_current_screen();
-	   	wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
-		'2.1.4',
-		true);
-		
-		wp_enqueue_script('toast-alert-js');
-		wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
-		
-		wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
-		wp_enqueue_script('smackcoders_eism_js', plugins_url('assets/js/smack-custom.js', __FILE__), ['jquery'], '1.0', true);
+		if (isset($screen->id)) {
+			// Sanitize the screen ID
+		$screen_id = sanitize_text_field($screen->id);
+		if ($screen_id === 'edit-product') {
+			wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
+			'2.1.4',
+			true);
+			
+			wp_enqueue_script('toast-alert-js');
+			wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
+			
+			wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
+			wp_enqueue_script('smackcoders_eism_js', plugins_url('assets/js/smack-custom.js', __FILE__), ['jquery'], '1.0', true);
 
-		wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
+			wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
 
-		wp_enqueue_style('export-options-style', plugins_url('assets/css/export-options.css', __FILE__),array(), '1.0');
-        wp_enqueue_script('export-options-script', plugins_url('assets/js/export-options.js', __FILE__), ['jquery'], '1.0', true);
- 
+			wp_enqueue_style('export-options-style', plugins_url('assets/css/export-options.css', __FILE__),array(), '1.0');
+			wp_enqueue_script('export-options-script', plugins_url('assets/js/export-options.js', __FILE__), ['jquery'], '1.0', true);
+		}
+		
+		}
 	
 		
 		if (

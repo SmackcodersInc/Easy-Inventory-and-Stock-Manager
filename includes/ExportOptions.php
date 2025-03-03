@@ -17,6 +17,7 @@ class EISM_ExportOptions
 {
     public function __construct()
     {
+        
         add_action('admin_head', [$this, 'add_export_options']);
         add_action('wp_ajax_get_export_data', [
             $this,
@@ -577,6 +578,11 @@ foreach ($products as $product_obj) {
 
     public function add_export_options()
     {
+        $screen = get_current_screen();
+		if (isset($screen->id)) {
+			// Sanitize the screen ID
+		$screen_id = sanitize_text_field($screen->id);
+		if ($screen_id === 'edit-product') {
         ?>
     <div id="export-options-wrap" class="hide-if-no-js hidden">
         <div id="smack-easyinv-tabs-wrap">
@@ -638,6 +644,9 @@ foreach ($products as $product_obj) {
     </div>
     <button id="export-options-button" class="button show-settings" type="button">EISM Import | Export</button>
         <?php
+        
+    }
+}
     }
 
 
