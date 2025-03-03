@@ -96,7 +96,7 @@ class ESIM {
 				true
 			);
 		}
-		wp_localize_script('smackcoders_eism-admin-scripts', 'smackcoders_eism_admin_ajax', [
+		wp_localize_script('smackcoders_eism_js', 'smackcoders_eism_admin_ajax', [
 			'nonce' => wp_create_nonce('smackcoders_eism_admin_ajax_nonce'),
 			'ajax_url' => admin_url('admin-ajax.php'),
 		]);
