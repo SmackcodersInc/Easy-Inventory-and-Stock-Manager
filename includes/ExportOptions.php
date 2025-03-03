@@ -34,7 +34,7 @@ class EISM_ExportOptions
 
     public function eism_exportOptions()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         $columns = [
             'sku' => 'SKU',
@@ -93,7 +93,7 @@ class EISM_ExportOptions
 
     public function eism_importProcess()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // check_ajax_referer('smack-ultimate-csv-importer', 'securekey');
         global $wpdb;
@@ -299,7 +299,7 @@ if (empty($wp_filesystem)) {
     \WP_Filesystem(); // Initialize WP_Filesystem
 }
         if (empty($file) || empty($destination_path)) {
-            return new \WP_Error('missing_data', __('File or destination path is missing.','easy-inventory-and-stock-manager'));
+             wp_die();
         }
     
         // Ensure the directory exists
@@ -323,8 +323,9 @@ if (empty($wp_filesystem)) {
         // Move file to user-specified destination
         $new_file_path = trailingslashit($destination_path) . $filename;
         if (!$wp_filesystem->move($uploaded_file['file'], $new_file_path)) {
-            return new \WP_Error('move_error', __('Failed to move uploaded file.','easy-inventory-and-stock-manager'));
-        }
+            wp_send_json_error(['message' => 'Failed to move uploaded file.']);
+            wp_die();
+         }
     
         return $new_file_path; // Return final file path
     }
@@ -339,7 +340,7 @@ global $wp_filesystem;
 if (empty($wp_filesystem)) {
     \WP_Filesystem(); // Initialize WP_Filesystem
 }
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         global $wpdb;
 

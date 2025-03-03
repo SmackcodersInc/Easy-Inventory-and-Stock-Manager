@@ -18,125 +18,29 @@ class EISM_Log
     {
         add_action('admin_menu', [$this, 'eism_inventory_logs_menu']);
 
-        add_action('wp_ajax_fetch_backup_logs', [
-            $this,
-            'eism_backupList',
-        ]);
+        
         add_action('wp_ajax_fetch_inventory_logs', [
             $this,
             'eism_logList',
         ]);
-        add_action('wp_ajax_deleteBackup', [
-            $this,
-            'eism_deletebackup',
-        ]);
+       
 
         add_action('wp_ajax_backup', [
             $this,
             'eism_backupSettings',
         ]);
-        add_action('wp_ajax_rollbackbackup', [
-            $this,
-            'eism_rollback',
-        ]);
+       
     }
 
  
 
 
-    public function eism_rollback()
-    {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-
-        global $wpdb;
-
-         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-        $data = json_decode(wp_unslash($_POST['data']), true);
-
-        $filename = isset($data['fileName']) ? sanitize_file_name($data['fileName']) : '';
-
-        $upload = wp_upload_dir();
-        $upload_dir = $upload['basedir'] . '/eism/rollback_files/';
-
-        $filepath = $upload_dir . $filename;
-
-
-        if (file_exists($filepath)) {
-            global $wpdb;
-
-            // Read the SQL file
-            $sql_query = file_get_contents($filepath);
-
-            // Replace static `wp_` prefix with the actual WordPress prefix
-            $sql_query = str_replace('wp_', $wpdb->prefix, $sql_query);
-
-            // Split and execute queries safely
-            $queries = explode(";\n", $sql_query);
-
-            foreach ($queries as $query) {
-                $query = trim($query);
-                if (!empty($query)) {
-                  
-/* phpcs:disable WordPress.DB.PreparedSQL.NotPrepared */
-                    $prepared_query = $wpdb->prepare($query); // Ensures security
-                    $result = $wpdb->query($prepared_query);
-                    
-                    /* phpcs:enable */
-                    if ($result === false) {
-                      
-                        return  $wpdb->last_error;
-                    }
-                }
-            }
-
-            
-            //echo "SQL import completed.";
-
-
-            // Return success message
-            return wp_send_json_success([
-                'message' => 'Rollback Completed',
-                'filename' => $filename,
-                'timestamp' => current_time('mysql')
-            ]);
-        } else {
-            return wp_send_json_error([
-                'message' => 'File not exists',
-                'filename' => $filename
-            ]);
-        }
-    }
-
-    public function eism_deleteBackup()
-    {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-
-
-        global $wpdb;
-
-        $upload_dir = wp_upload_dir();
-        $upload_dir = $upload_dir['basedir'];
-        $upload_dir = $upload_dir . '/eism/rollback_files/';
-         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-        $data = json_decode(wp_unslash($_POST['data']), true);
-
-        $filename = isset($data['fileName']) ? sanitize_file_name($data['fileName']) : '';
-
-
-        $filepath = $upload_dir . '/' . $filename;
-
-        if (file_exists($filepath) && wp_delete_file($filepath)) {
-            $wpdb->delete($wpdb->prefix . 'backup_logs', ['file_name' => $filename]);
-            wp_send_json_success(['message' => 'Backup Deleted']);
-        } else {
-            wp_send_json_error(['message' => 'Error Deleting Backup']);
-        }
-    }
+  
     
 
     public function eism_backupSettings()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // Verify if data is received
         if (isset($_POST['data'])) {
@@ -176,7 +80,7 @@ class EISM_Log
     // Function to get overall stock data
     public function eism_logList()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // Step 1: Get all products
         $products = $this->getAllProducts();
@@ -400,174 +304,11 @@ $products = $wpdb->get_results($query);
         return $logs;
     }
 
-    public function backup_restore_page()
-    {
-        $logs = $this->get_dummy_logs();
-        ?>
-        <div class="wrap backup-restore-logs">
-            <h2  style="padding: 1rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd;">Backup & Restore</h2>
-            <p class="description">
-                <span class="dashicons dashicons-info-outline" style="margin-right:1rem;"></span>
-                Manage and monitor your Backup & Restore changes 
+  
 
-            </p>
-            <div class="action-buttons" style="display:grid;grid-template-columns:40% 60%;font-size:13px;width:30%;row-gap:8px;margin:1rem 0;align-items:center;">
-                    <span style="width: 150px; text-align: left;">
-                        <label for="autoBackupToggle" style="margin-right: 0.5rem;">Auto Backup</label>
-                    </span>
-                    <span>:&nbsp;
-                        <label class="switch" style="scale:0.8;">
-                            <input type="checkbox" id="autoBackupToggle">
-                            <span class="slider"></span>
-                        </label>
-                    </span>
-                    <span style="width: 150px; text-align: left;">
-                        <label for="backupFrequency" style="margin-right: 0.5rem;">Frequency</label>
-                    </span>
-                    <span style="display:flex;align-items:center">: 
-                        <select id="backupFrequency" style="padding: 3px 8px;min-width:12rem;margin-left:10px;" disabled>
-                            <option value="" disabled selected>Choose Frequency</option>
-                            <option value="daily">Daily</option>
-                            <option value="weekly">Weekly</option>
-                        </select>
-                        <button id="backupSaveButton" class="button button-primary" style="display:flex;align-items:center;gap:4px;padding:3px 1rem;margin-left:1rem;" disabled>
-                            Save <span class="dashicons dashicons-yes"></span>
-                        </button>
-                    </span>
-            </div>
-            <table id="backupRestoreTable" class="wp-list-table widefat fixed striped backup-restore-logs-table">
-                <thead>
-                    <tr>
-
-
-                        <th style="width:25%;text-align:center;">File Name</th>
-                        <th style="width:20%;">Creation Date</th>
-                        <th style="width:10%;">Size</th>
-                        <th style="width:15%;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-        <?php
-    }
-
-    public function backup($eventkey, $tables, $frequency)
-    {
-        global $wpdb;
-        global $wp_filesystem;
-
-        // Initialize WP_Filesystem
-        if (empty($wp_filesystem)) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            \WP_Filesystem();
-        }
-        $filename = 'Backup_' . $eventkey . '.sql';
-        $upload = wp_upload_dir();
-        $upload_dir = $upload['basedir'] . '/eism/rollback_files/';
-
-        $filepath = $upload_dir . $filename;
-        //if (is_user_logged_in() && current_user_can('administrator')) {
-        if (!is_dir($upload_dir)) {
-            wp_mkdir_p($upload_dir);
-            $wp_filesystem->chmod($upload_dir, 0755);
-        }
-        ////}
-        $backtabs = implode(' ', $tables);
-        $sql_dump = "-- WooCommerce Backup: " . gmdate('Y-m-d H:i:s') . "\n\n";
-
-        $prefix = $wpdb->prefix; // Get WordPress table prefix
-        // Fetch only published WooCommerce products
-         /* phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared */
-
-        $posts = $wpdb->get_results("
-			SELECT * FROM {$prefix}posts 
-			WHERE post_type = 'product' AND post_status = 'publish'
-		", ARRAY_A);
-
-        if ($posts) {
-            foreach ($posts as $post) {
-                $values = array_map(function ($value) {
-                    return "'" . esc_sql($value) . "'";
-                }, array_values($post));
-                $sql_dump .= "INSERT INTO `{$prefix}posts` VALUES (" . implode(", ", $values) . ");\n";
-
-                // Fetch postmeta data for this product
-                 /* phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared */
-
-                $postmeta = $wpdb->get_results("
-					SELECT * FROM {$prefix}postmeta 
-					WHERE post_id = {$post['ID']}
-				", ARRAY_A);
-
-                if ($postmeta) {
-                    foreach ($postmeta as $meta) {
-                        $meta_values = array_map(function ($value) {
-                            return "'" . esc_sql($value) . "'";
-                        }, array_values($meta));
-                        $sql_dump .= "INSERT INTO `{$prefix}postmeta` VALUES (" . implode(", ", $meta_values) . ");\n";
-                    }
-                }
-            }
-        }
-    // Write to SQL file
-        file_put_contents($filepath, $sql_dump);
-
-    // Log backup information to database
-        $this->logBackupInfo($filename, $filepath);
-
-    // Return success message
-        return wp_send_json_success([
-        'message' => 'Backup Completed',
-        'filename' => $filename,
-        'timestamp' => current_time('mysql')
-        ]);
-    }
 
     
-    public function eism_backupList()
-    {
-
-
-
-        // Verify AJAX nonce for security
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
-
-        global $wpdb;
-        //   check_ajax_referer('smack-ultimate-csv-importer', 'security');
-
-        // Check user permissions
-        if (!is_user_logged_in() || !current_user_can('administrator')) {
-            wp_send_json_error(['message' => 'Unauthorized request']);
-            wp_die();
-        }
-
-        // Define your table name
-        $table_name = $wpdb->prefix . 'backup_logs'; // Change this to your actual table name
-
-        // Fetch data from the table
-         /* phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared */
-
-        $results = $wpdb->get_results("SELECT timestamp, size, file_name FROM $table_name ORDER BY timestamp DESC", ARRAY_A);
-
-
-
-
-        
-        $backupSettings = get_option('eism_backupsettings');
-
-        if (!empty($results) || !empty($backupSettings)) {
-            wp_send_json_success([
-                'data'   => $results,
-                'backupInfo'   => $backupSettings
-            ]);
-        } else {
-            wp_send_json_error(['message' => 'No backup logs found']);
-        }
-
-        wp_die();
-    }
+ 
 
     /**
      * Displays the inventory logs page
@@ -608,43 +349,6 @@ $products = $wpdb->get_results($query);
 
 
 
-function schedule_backups()
-{
-    $backupSettings = get_option('eism_backupsettings');
 
-    if (!wp_next_scheduled('custom_backup_daily')) {
-        wp_schedule_event(time(), $backupSettings['frequency'], 'Smackcoders\\EISM\\custom_backup_daily');
-    }
-}
-add_action('init', 'Smackcoders\\EISM\\schedule_backups');
-
-
-// Backup Task Trigger
-add_action('custom_backup_daily', 'Smackcoders\\EISM\\perform_backup');
-add_action('custom_backup_hourly', 'Smackcoders\\EISM\\perform_backup');
-//perform_backup();
-function perform_backup()
-{
-    global $wpdb;
-    $log = new EISM_Log($wpdb);
-
-    // Define the tables to backup
-    $tables = [
-    $wpdb->prefix . 'posts',
-    $wpdb->prefix . 'postmeta'
-    ];
-
-    // Perform backup operation
-    $eventkey = 'daily_backup_' . time(); // or any unique event key
-    return $log->backup($eventkey, $tables, 'daily');
-}
-
-function unschedule_backups()
-{
-    wp_clear_scheduled_hook('Smackcoders\\EISM\\custom_backup_daily');
-    wp_clear_scheduled_hook('Smackcoders\\EISM\\custom_backup_hourly');
-}
-
-register_deactivation_hook(__FILE__, 'Smackcoders\\EISM\\unschedule_backups');
 
 ?>

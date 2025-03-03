@@ -329,11 +329,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     try {
                         const formData = new FormData();
                         formData.append('action', 'updatepost');
-                        formData.append('nonce', custom_admin_ajax.nonce);
+                        formData.append('nonce', smackcoders_eism_admin_ajax.nonce);
                         formData.append('data', JSON.stringify(requestData));
                      //   console.log("formData", formData);
                         $.ajax({
-                            url: custom_admin_ajax.ajax_url,
+                            url: smackcoders_eism_admin_ajax.ajax_url,
                             type: 'POST',
                             processData: false,
                             contentType: false,
@@ -418,11 +418,11 @@ async function updatePostData(action, data) {
     return new Promise((resolve, reject) => {
         const formData = new FormData();
         formData.append('action', action);
-        formData.append('nonce', custom_admin_ajax.nonce);
+        formData.append('nonce', smackcoders_eism_admin_ajax.nonce);
         formData.append('data', JSON.stringify(data));
         console.log("formData", formData);
         $.ajax({
-            url: custom_admin_ajax.ajax_url,
+            url: smackcoders_eism_admin_ajax.ajax_url,
             type: 'POST',
             processData: false,
             contentType: false,

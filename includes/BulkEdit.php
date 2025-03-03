@@ -31,10 +31,7 @@ class EISM_BulkEdit
             'add_edit_icon_to_columns',
         ]);
 
-        /*add_action('manage_posts_extra_tablenav', [
-            $this,
-            'custom_product_list_title',
-        ]);*/
+      
     }
 
 
@@ -61,7 +58,7 @@ class EISM_BulkEdit
         //  error_reporting(E_ALL); ini_set('display_errors', 1);
 
 
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
         global $wpdb;
         // Check if nonce is valid
        
@@ -124,7 +121,7 @@ class EISM_BulkEdit
     public function eism_oneClickEdit()
     {
 
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
         global $wpdb;
         // Check if nonce is valid
        
