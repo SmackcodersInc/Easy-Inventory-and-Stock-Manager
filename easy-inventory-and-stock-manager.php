@@ -66,7 +66,7 @@ class ESIM {
 		wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
 		
 		wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
-		wp_register_script('smackcoders_eism_js', plugins_url('assets/js/smack-custom.js', __FILE__), ['jquery'], '1.0', true);
+		wp_enqueue_script('smackcoders_eism_js', plugins_url('assets/js/smack-custom.js', __FILE__), ['jquery'], '1.0', true);
 
 		wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
 
