@@ -58,40 +58,59 @@ class ESIM {
 
 	public function enqueueRollbackScript() {
 		$screen = get_current_screen();
-	   	wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
-		'2.1.4',
-		true);
-		
-		wp_enqueue_script('toast-alert-js');
-		wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
-		
-		wp_enqueue_style('custom', plugins_url('assets/css/custom.css', __FILE__), array(), '1.0');  
-		wp_register_script('custom-js', plugins_url('assets/js/custom.js', __FILE__), ['jquery'], '1.0', true);
 
-		wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
+		if (isset($screen->id)) {
+			// Sanitize the screen ID
+			$screen_id = sanitize_text_field($screen->id);
+			if ($screen_id === 'edit-product') {
 
-		wp_enqueue_style('export-options-style', plugins_url('assets/css/export-options.css', __FILE__),array(), '1.0');
-        wp_enqueue_script('export-options-script', plugins_url('assets/js/export-options.js', __FILE__), ['jquery'], '1.0', true);
- 
-		wp_enqueue_script(
-			'custom-admin-scripts',
-			plugins_url('assets/roll-back.js', __FILE__),
-			['jquery'],
-			'1.0',
-			true
-		);
-		wp_enqueue_script(
-			'custom-js',
-			plugins_url('assets/js/custom.js', __FILE__),
-			[],
-			'1.0',
-			true
-		);
+					wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
+					'2.1.4',
+					true);
+					
+					wp_enqueue_script('toast-alert-js');
+					wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
+					
+					wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
+				
+					wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
+
+					wp_enqueue_style('export-options-style', plugins_url('assets/css/export-options.css', __FILE__),array(), '1.0');
+					wp_enqueue_script('export-options-script', plugins_url('assets/js/export-options.js', __FILE__), ['jquery'], '1.0', true);
+			
+					
+					wp_enqueue_script(
+						'smackcoders_eism_js',
+						plugins_url('assets/js/smack-custom.js', __FILE__),
+						[],
+						'1.0',
+						true
+					);
+			}
+		}
 		if (
 			isset($screen->id) && 
 			isset($_GET['page']) && 
 			in_array(sanitize_key($_GET['page']), ['smackcoders_eism_inventory_logs', 'smackcoders_eism_backup_restore'], true)
 		) {
+			wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
+			'2.1.4',
+			true);
+			
+			wp_enqueue_script('toast-alert-js');
+			wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
+			
+			wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
+		
+			wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
+
+			wp_enqueue_script(
+				'smackcoders_eism_js',
+				plugins_url('assets/js/smack-custom.js', __FILE__),
+				[],
+				'1.0',
+				true
+			);
 			// Verify nonce
 			// if (!isset($_GET['_wpnonce']) || !wp_verify_nonce($_GET['_wpnonce'], 'custom_admin_action')) {
 			// 	wp_die(__('Security check failed.', 'easy-inventory-and-stock-manager'));
@@ -111,8 +130,8 @@ class ESIM {
 				true
 			);
 		}
-		wp_localize_script('custom-admin-scripts', 'custom_admin_ajax', [
-			'nonce' => wp_create_nonce('custom_admin_ajax_nonce'),
+		wp_localize_script('smackcoders_eism_js', 'smackcoders_eism_admin_ajax', [
+			'nonce' => wp_create_nonce('smackcoders_eism_admin_ajax_nonce'),
 			'ajax_url' => admin_url('admin-ajax.php'),
 		]);
 		include_once ABSPATH . 'wp-admin/includes/plugin.php';

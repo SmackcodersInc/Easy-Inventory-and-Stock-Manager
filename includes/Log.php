@@ -48,7 +48,7 @@ class EISM_Log
 
     public function eism_rollback()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         global $wpdb;
 
@@ -111,7 +111,7 @@ class EISM_Log
 
     public function eism_deleteBackup()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
 
         global $wpdb;
@@ -138,7 +138,7 @@ class EISM_Log
 
     public function eism_backupSettings()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // Verify if data is received
         if (isset($_POST['data'])) {
@@ -178,7 +178,7 @@ class EISM_Log
     // Function to get overall stock data
     public function eism_logList()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // Step 1: Get all products
         $products = $this->getAllProducts();
@@ -534,7 +534,7 @@ $products = $wpdb->get_results($query);
 
 
         // Verify AJAX nonce for security
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         global $wpdb;
         //   check_ajax_referer('smack-ultimate-csv-importer', 'security');

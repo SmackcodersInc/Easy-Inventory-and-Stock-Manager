@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Create a new FormData object
             const formData = new FormData();
             formData.append('action', 'import');
-            formData.append('nonce', custom_admin_ajax.nonce); 
+            formData.append('nonce', smackcoders_eism_admin_ajax.nonce); 
             formData.append('file', file);
             // try {
             //     let response;
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     
             //         // Send AJAX request
             //         response = await $.ajax({
-            //             url: custom_admin_ajax.ajax_url,
+            //             url: smackcoders_eism_admin_ajax.ajax_url,
             //             type: 'POST',
             //             processData: false,
             //             contentType: false,
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
             
                     // Send AJAX request
                     response = await $.ajax({
-                        url: custom_admin_ajax.ajax_url,
+                        url: smackcoders_eism_admin_ajax.ajax_url,
                         type: 'POST',
                         processData: false,
                         contentType: false,
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return new Promise((resolve, reject) => {
             const formData = new FormData();
             formData.append('action', action);
-            formData.append('nonce', custom_admin_ajax.nonce);
+            formData.append('nonce', smackcoders_eism_admin_ajax.nonce);
             if (data) {
                 formData.append('data', JSON.stringify(data));
             }
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             $.ajax({
-                url: custom_admin_ajax.ajax_url,
+                url: smackcoders_eism_admin_ajax.ajax_url,
                 type: 'POST',
                 processData: false,
                 contentType: false,

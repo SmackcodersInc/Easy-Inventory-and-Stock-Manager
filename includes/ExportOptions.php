@@ -41,7 +41,7 @@ class EISM_ExportOptions
     
     public function eism_exportOptions()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         $columns = [
             'sku' => 'SKU',
@@ -100,7 +100,7 @@ class EISM_ExportOptions
 
     public function eism_importProcess()
     {
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         // check_ajax_referer('smack-ultimate-csv-importer', 'securekey');
         global $wpdb;
@@ -346,7 +346,7 @@ global $wp_filesystem;
 if (empty($wp_filesystem)) {
     \WP_Filesystem(); // Initialize WP_Filesystem
 }
-        check_ajax_referer('custom_admin_ajax_nonce', 'nonce');
+        check_ajax_referer('smackcoders_eism_admin_ajax_nonce', 'nonce');
 
         global $wpdb;
 
