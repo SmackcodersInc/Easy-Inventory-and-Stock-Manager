@@ -140,7 +140,7 @@ class ESIM {
 $mainObj = new ESIM();
 
 
-register_activation_hook(__FILE__, 'Smackcoders\\EISM\\create_product_meta_rollback_table');
+register_activation_hook(__FILE__, 'Smackcoders\\EISMPRO\\create_product_meta_rollback_table');
 
 function create_product_meta_rollback_table(){
 	global $wpdb;

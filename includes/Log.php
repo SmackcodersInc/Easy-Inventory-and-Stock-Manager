@@ -615,15 +615,15 @@ function schedule_backups()
     $backupSettings = get_option('eism_backupsettings');
 
     if (!wp_next_scheduled('custom_backup_daily')) {
-        wp_schedule_event(time(), $backupSettings['frequency'], 'Smackcoders\\EISM\\custom_backup_daily');
+        wp_schedule_event(time(), $backupSettings['frequency'], 'Smackcoders\\EISMPRO\\custom_backup_daily');
     }
 }
-add_action('init', 'Smackcoders\\EISM\\schedule_backups');
+add_action('init', 'Smackcoders\\EISMPRO\\schedule_backups');
 
 
 // Backup Task Trigger
-add_action('custom_backup_daily', 'Smackcoders\\EISM\\perform_backup');
-add_action('custom_backup_hourly', 'Smackcoders\\EISM\\perform_backup');
+add_action('custom_backup_daily', 'Smackcoders\\EISMPRO\\perform_backup');
+add_action('custom_backup_hourly', 'Smackcoders\\EISMPRO\\perform_backup');
 //perform_backup();
 function perform_backup()
 {
@@ -643,10 +643,10 @@ function perform_backup()
 
 function unschedule_backups()
 {
-    wp_clear_scheduled_hook('Smackcoders\\EISM\\custom_backup_daily');
-    wp_clear_scheduled_hook('Smackcoders\\EISM\\custom_backup_hourly');
+    wp_clear_scheduled_hook('Smackcoders\\EISMPRO\\custom_backup_daily');
+    wp_clear_scheduled_hook('Smackcoders\\EISMPRO\\custom_backup_hourly');
 }
 
-register_deactivation_hook(__FILE__, 'Smackcoders\\EISM\\unschedule_backups');
+register_deactivation_hook(__FILE__, 'Smackcoders\\EISMPRO\\unschedule_backups');
 
 ?>
