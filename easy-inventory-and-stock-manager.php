@@ -87,8 +87,20 @@ class ESIM {
 			isset($_GET['page']) && 
 			in_array(sanitize_key($_GET['page']), ['smackcoders_eism_inventory_logs', 'smackcoders_eism_backup_restore'], true)
 		) {
+			wp_register_script('toast-alert-js', plugins_url('assets/toastr.min.js', __FILE__), ['jquery'],
+			'2.1.4',
+			true);
 			
-		wp_enqueue_script(
+			wp_enqueue_script('toast-alert-js');
+			wp_enqueue_style('toast-css', plugins_url('assets/toastr.min.css', __FILE__), array(), '1.0');  
+			
+			wp_enqueue_style('smackcoders_eism', plugins_url('assets/css/smack-custom.css', __FILE__), array(), '1.0');  
+			wp_enqueue_script('smackcoders_eism_js', plugins_url('assets/js/smack-custom.js', __FILE__), ['jquery'], '1.0', true);
+
+			wp_enqueue_style('dataTables2.2.2', plugins_url('assets/dataTables2.2.2/datatables.min.css', __FILE__), array(), '1.0');  
+
+			
+			wp_enqueue_script(
 				'log-backup-js',
 				plugins_url('assets/js/log-backup.js', __FILE__),
 				[],
