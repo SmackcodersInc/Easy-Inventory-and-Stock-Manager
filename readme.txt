@@ -2,7 +2,7 @@
 Contributors: smackcoders, smacksupport
 Donate link: https://www.smackcoders.com/contact-us.html
 Requires at least: 5.0
-Tested up to: 6.7
+Tested up to: 6.8
 Stable tag: 1.0
 Version: 1.0
 Requires PHP: 7.4
@@ -20,9 +20,9 @@ Simplify Your Stock! **Easy edits, bulk actions, clear tracking.**  Manage your 
 
 = Streamline Your WooCommerce Inventory in Minutes! =
 
-Easy Inventory And Stock Manager puts you in total control.  Edit product details, bulk update prices, and track everything from low stock to damaged items - all within your WooCommerce dashboard.  Stop wasting time and reduce errors with this powerful, user-friendly plugin. Download now and take the stress out of inventory management!
+The Easy Inventory and Stock Manager Pro for WooCommerce plugin was built to streamline inventory management for WooCommerce store owners by addressing common challenges such as time-consuming manual updates, stock tracking inefficiencies, and data migration difficulties.
 
-## Features Spotlight: Tame the Inventory Chaos 
+= Features Spotlight: Tame the Inventory Chaos 
 
 * **Lightning-Fast Edits:** Update SKUs, prices, & more directly from the list - no more product page hopping!
 * **Bulk Actions, Big Wins:** Edit prices, sales, & inventory for a whole crew of products at once. 
@@ -31,9 +31,36 @@ Easy Inventory And Stock Manager puts you in total control.  Edit product detail
 * **Story of Your Stock:** Track every movement, from reserved items to surprise damages, with detailed inventory logs. 
 * **Import & Export with Ease:** Need to migrate data? Our plugin speaks fluent CSV! 
 
-## More to come
-* Visual indicators for In Stock, Low Stock, and Out of Stock products.
-* WPML compatibility
+= Pro Benefits
+Easy Inventory And Stock Manager puts you in total control.  Edit product details, bulk update prices, and track everything from low stock to damaged items - all within your WooCommerce dashboard.
+
+* Time Savings: Quick and efficient inventory management.
+* Reduced Errors: Minimized risk of manual errors.
+* Improved Efficiency: Streamlined inventory tasks.
+* Enhanced Visibility: Real-time insights into stock status.
+* Seamless Transitions: Smooth post-sale pricing adjustments.
+
+= Supporting Rationale:
+Eliminating Manual Inventory Updates – Without this plugin, store owners need to navigate individual product pages to update SKUs, prices, and stock levels, which is time-consuming and prone to errors. The plugin enables quick, bulk edits directly from the product list view.
+
+* Enhancing Stock Visibility – Many store owners struggle to keep track of stock status, leading to stockouts or overstocking. This plugin provides real-time stock visibility with clear visual indicators, ensuring proactive inventory management.
+
+* Reducing Inventory Errors – Manual stock adjustments can result in incorrect inventory data. The plugin includes detailed inventory logs to track every movement, ensuring transparency and accuracy.
+
+* Simplifying Data Migration – Importing or exporting stock information via CSV is essential for bulk updates, store migrations, or integrating with other systems. The plugin’s seamless import/export feature simplifies these processes.
+
+* Ensuring Pricing Consistency – After running promotions, manually reverting sale prices can be cumbersome and lead to pricing errors. The seamless rollback feature ensures a smooth transition back to regular prices.
+
+* Data Security & Recovery (Pro Feature) – Inventory data loss can disrupt business operations. The automated backup and restore feature in the Pro version ensures inventory data is securely saved and recoverable when needed.
+
+= Planned Features:
+
+We're constantly working to improve the plugin. Here's a glimpse of what's coming soon:
+
+* Import Versioning: Easily track and revert to previous import versions for added control.
+* One-Click Rollback: Simplify troubleshooting with a single click to roll back to a previous version.
+* Enhanced Logging: Gain deeper insights with expanded logging capabilities.
+* Automated Seasonal Imports: Schedule recurring imports and exports for seasonal events like Black Friday sales, saving you time and effort.
 
 == Screenshots ==
 1. Easy Inventory And Stock Manager Options

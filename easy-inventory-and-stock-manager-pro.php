@@ -116,8 +116,8 @@ class ESIM {
 			// 	wp_die(__('Security check failed.', 'easy-inventory-and-stock-manager'));
 			// }
 		wp_enqueue_script(
-				'log-backup-js',
-				plugins_url('assets/js/log-backup.js', __FILE__),
+				'smack-log-backup-js',
+				plugins_url('assets/js/smack-log-backup.js', __FILE__),
 				[],
 				'1.0',
 				true

@@ -45,7 +45,6 @@ class EISM_ExportOptions
 
         $columns = [
             'sku' => 'SKU',
-            'price' => 'Price',
             'sale_price' => 'Sale Price',
             'regular_price' => 'Regular Price',
             'stock' => 'Stock Count',

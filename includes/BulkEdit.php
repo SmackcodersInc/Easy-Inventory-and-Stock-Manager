@@ -44,9 +44,8 @@ class EISM_BulkEdit
     public function add_edit_icon_to_columns($columns)
     {
         $columns['sku'] = 'SKU';
-        $columns['price'] = 'Price';
-        $columns['sale_price'] = 'Sale Price';
-        $columns['regular_price'] = 'Regular Price';
+      //  $columns['sale_price'] = 'Sale Price';
+       // $columns['regular_price'] = 'Regular Price';
         $columns['stock'] = 'Stock Count';
         $columns['weight'] = 'Weight';
         $columns['height'] = 'Height';

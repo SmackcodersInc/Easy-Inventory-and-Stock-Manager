@@ -50,8 +50,8 @@ class EISM_OnPageUpload
 
     public function eism_custom_product_columns($columns)
     {
-        $columns['regular_price'] = 'Regular Price';
-        $columns['sale_price'] = 'Sale Price';
+     //   $columns['regular_price'] = 'Regular Price';
+     //   $columns['sale_price'] = 'Sale Price';
         $columns['stock'] = 'Stock Count';
         $columns['sold_individually'] = 'Sold Individuality';
         $columns['low_stock_amount'] = 'Low Stock Threshold';
@@ -70,8 +70,8 @@ class EISM_OnPageUpload
 
     public function eism_custom_product_filter_columns($columns)
     {
-        $columns['regular_price'] = 'Regular Price';
-        $columns['sale_price'] = 'Sale Price';
+  //      $columns['regular_price'] = 'Regular Price';
+   //     $columns['sale_price'] = 'Sale Price';
         $columns['stock'] = 'Stock Count';
         $columns['sold_individually'] = 'Sold Individuality';
         $columns['low_stock_amount'] = 'Low Stock Threshold';

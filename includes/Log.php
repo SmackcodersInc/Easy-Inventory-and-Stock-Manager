@@ -18,6 +18,7 @@ class EISM_Log
     {
        
         add_action('admin_menu', [$this, 'eism_inventory_logs_menu']);
+     
 
         add_action('wp_ajax_fetch_backup_logs', [
             $this,
@@ -364,23 +365,24 @@ $products = $wpdb->get_results($query);
     {
         add_submenu_page(
             'edit.php?post_type=product',
-            'Inventory Logs',
-            'Inventory Logs',
+            'EISM Logs',
+            'EISM Logs',
             'manage_options',
             'smackcoders_eism_inventory_logs',
-            [$this, 'inventory_logs_page']
+            [$this, 'eism_inventory_logs_page']
         );
 
         add_submenu_page(
             'edit.php?post_type=product',
-            'Inventory Backup/Restore',
-            'Inventory Backup/Restore',
+            'EISM  Backup/Restore',
+            'EISM  Backup/Restore',
             'manage_options',
             'smackcoders_eism_backup_restore',
-            [$this, 'backup_restore_page']
+            [$this, 'eism_backup_restore_page']
         );
       
     }
+
 
     /**
      * Generates dummy log data
@@ -402,12 +404,12 @@ $products = $wpdb->get_results($query);
         return $logs;
     }
 
-    public function backup_restore_page()
+    public function eism_backup_restore_page()
     {
         $logs = $this->get_dummy_logs();
         ?>
         <div class="wrap backup-restore-logs">
-            <h2  style="padding: 1rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd;">Backup & Restore</h2>
+            <h2  style="padding: 1rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd;">EISM Backup & Restore</h2>
             <p class="description">
                 <span class="dashicons dashicons-info-outline" style="margin-right:1rem;"></span>
                 Manage and monitor your Backup & Restore changes 
@@ -575,12 +577,12 @@ $products = $wpdb->get_results($query);
      * Displays the inventory logs page
      */
 
-    public function inventory_logs_page()
+    public function eism_inventory_logs_page()
     {
         $logs = $this->get_dummy_logs();
         ?>
         <div class="wrap inventory-logs">
-            <h2 style="padding: 1rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd;">Inventory Logs</h2>
+            <h2 style="padding: 1rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd;">EISM Logs</h2>
 
             <table id="inventoryLogTable" class="wp-list-table widefat fixed striped inventory-logs-table">
                 <thead>
